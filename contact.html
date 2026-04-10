@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - HBA Academy</title>
+    <meta name="description" content="Contactez HBA Academy pour toute question sur nos formations professionnelles. Trouvez notre adresse, téléphone et envoyez-nous un message.">
+    <link rel="icon" type="image/png" href="image/cover-copy.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ===================== NAVBAR ===================== -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo">
+                <img src="image/logo.png" alt="HBA Academy Logo" class="logo-img">
+            </a>
+            <div class="navbar-links" id="navLinks">
+                <a href="index.html" class="nav-link">ACCUEIL</a>
+                <a href="index.html#about" class="nav-link">À PROPOS</a>
+                <a href="index.html#courses" class="nav-link">FORMATIONS</a>
+                <a href="index.html#blog" class="nav-link">BLOG</a>
+                <a href="contact.html" class="nav-link">CONTACT</a>
+            </div>
+            <div class="navbar-actions">
+                <a href="connexion.html" class="btn-signup">
+                    SE CONNECTER
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===================== PAGE HEADER ===================== -->
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb reveal-up">
+                <a href="index.html">Accueil</a>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                <span>Contact</span>
+            </div>
+            <h1 class="page-title reveal-up">Contactez-nous</h1>
+            <p class="page-subtitle reveal-up">Une question ? Un projet de formation ? N'hésitez pas à nous écrire. Notre équipe vous répondra dans les plus brefs délais.</p>
+        </div>
+    </section>
+
+    <!-- ===================== CONTACT INFO CARDS ===================== -->
+    <section class="contact-info-section">
+        <div class="container">
+            <div class="contact-info-grid">
+                <div class="contact-info-card reveal-up" id="info-address">
+                    <div class="contact-icon-wrapper">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <h3 class="contact-info-title">Notre adresse</h3>
+                    <p class="contact-info-text">2 Rue du Lac Windermere<br>Les Berges du Lac 1, 1053 Tunis<br>Tunisie</p>
+                </div>
+
+                <div class="contact-info-card reveal-up" id="info-email">
+                    <div class="contact-icon-wrapper">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </div>
+                    <h3 class="contact-info-title">Email</h3>
+                    <p class="contact-info-text"><a href="mailto:contact@hba-academy.com">contact@hba-academy.com</a></p>
+                </div>
+
+                <div class="contact-info-card reveal-up" id="info-phone">
+                    <div class="contact-icon-wrapper">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                    </div>
+                    <h3 class="contact-info-title">Téléphone</h3>
+                    <p class="contact-info-text"><a href="tel:+21671000000">+216 71 000 000</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CONTACT FORM + MAP ===================== -->
+    <section class="contact-main-section">
+        <div class="container">
+            <div class="contact-main-grid">
+                <!-- FORM -->
+                <div class="contact-form-wrapper reveal-up">
+                    <h2 class="contact-form-title">Envoyez-nous un message</h2>
+                    <p class="contact-form-subtitle">Remplissez le formulaire ci-dessous et nous vous répondrons rapidement.</p>
+                    
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact-nom" class="form-label">Nom complet <span class="required">*</span></label>
+                                <input type="text" id="contact-nom" class="form-input" placeholder="Votre nom complet" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email" class="form-label">Email <span class="required">*</span></label>
+                                <input type="email" id="contact-email" class="form-input" placeholder="votre@email.com" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact-telephone" class="form-label">Téléphone</label>
+                                <input type="tel" id="contact-telephone" class="form-input" placeholder="+216 XX XXX XXX">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-sujet" class="form-label">Sujet <span class="required">*</span></label>
+                                <select id="contact-sujet" class="form-input form-select" required>
+                                    <option value="">Choisir un sujet</option>
+                                    <option value="Information générale">Information générale</option>
+                                    <option value="Inscription à une formation">Inscription à une formation</option>
+                                    <option value="Demande de devis">Demande de devis</option>
+                                    <option value="Partenariat">Partenariat</option>
+                                    <option value="Réclamation">Réclamation</option>
+                                    <option value="Autre">Autre</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message" class="form-label">Message <span class="required">*</span></label>
+                            <textarea id="contact-message" class="form-input form-textarea" placeholder="Écrivez votre message ici..." rows="6" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary contact-submit-btn" id="contactSubmitBtn">
+                            <span class="btn-text">ENVOYER LE MESSAGE</span>
+                            <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
+                            <svg class="btn-spinner" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+                                <circle cx="12" cy="12" r="10" stroke-dasharray="60" stroke-dashoffset="20"/>
+                            </svg>
+                        </button>
+                    </form>
+
+                    <!-- Success message -->
+                    <div class="contact-success" id="contactSuccess" style="display:none;">
+                        <div class="success-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                        <h3 class="success-title">Message envoyé !</h3>
+                        <p class="success-text">Merci pour votre message. Notre équipe vous répondra dans les plus brefs délais.</p>
+                        <button class="btn-outline" onclick="resetContactForm()" style="margin-top: 16px;">Envoyer un autre message</button>
+                    </div>
+                </div>
+
+                <!-- MAP -->
+                <div class="contact-map-wrapper reveal-up">
+                    <div class="map-container" id="mapContainer">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3192.316281968004!2d10.189628200000001!3d36.85884759999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12fd35fafa1ab951%3A0xd2868b768ae78ff0!2sHBA%20Academy!5e0!3m2!1sfr!2stn!4v1775356401455!5m2!1sfr!2stn"
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; border-radius: 16px;" 
+                            allowfullscreen 
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Localisation HBA Academy">
+                        </iframe>
+                    </div>
+                    <div class="map-info-card">
+                        <div class="map-info-row">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <div>
+                                <strong>Horaires d'ouverture</strong>
+                                <p>Lun - Ven : 08h00 - 18h00<br>Sam : 09h00 - 14h00</p>
+                            </div>
+                        </div>
+                        <div class="map-info-row">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <div>
+                                <strong>Accès</strong>
+                                <p>Métro : Station Centre<br>Bus : Lignes 12, 45, 78</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="image/logo.png" alt="HBA Academy" class="footer-logo">
+                    <p class="footer-description">HBA Academy est un centre de formation professionnelle dédié à l'excellence. Nous formons les talents de demain avec des programmes innovants et des formateurs experts.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="white"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-links-group">
+                    <h4 class="footer-heading">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="index.html#about">À propos</a></li>
+                        <li><a href="index.html#courses">Formations</a></li>
+                        <li><a href="index.html#blog">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-group">
+                    <h4 class="footer-heading">Formations</h4>
+                    <ul class="footer-links">
+                        <li><a href="formations/developpement-web.html">Développement Web</a></li>
+                        <li><a href="formations/ui-ux-design.html">Design UI/UX</a></li>
+                        <li><a href="formations/marketing-digital.html">Marketing Digital</a></li>
+                        <li><a href="formations/ia-machine-learning.html">Data & IA</a></li>
+                        <li><a href="formations/cloud-computing.html">Cloud Computing</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-newsletter">
+                    <h4 class="footer-heading">Newsletter</h4>
+                    <p>Inscrivez-vous pour recevoir nos dernières actualités et offres.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Votre adresse email" class="newsletter-input" required>
+                        <button type="submit" class="newsletter-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 HBA Academy. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // ===== CONTACT FORM SUBMISSION =====
+        const contactForm = document.getElementById('contactForm');
+        const contactSuccess = document.getElementById('contactSuccess');
+        const submitBtn = document.getElementById('contactSubmitBtn');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const btnText = submitBtn.querySelector('.btn-text');
+            const btnIcon = submitBtn.querySelector('.btn-icon');
+            const btnSpinner = submitBtn.querySelector('.btn-spinner');
+
+            // Loading state
+            btnText.textContent = 'ENVOI EN COURS...';
+            btnIcon.style.display = 'none';
+            btnSpinner.style.display = 'inline-block';
+            btnSpinner.style.animation = 'spin 1s linear infinite';
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.7';
+
+            const data = {
+                nom: document.getElementById('contact-nom').value.trim(),
+                email: document.getElementById('contact-email').value.trim(),
+                telephone: document.getElementById('contact-telephone').value.trim(),
+                sujet: document.getElementById('contact-sujet').value,
+                message: document.getElementById('contact-message').value.trim()
+            };
+
+            try {
+                const res = await fetch('/api/messages', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await res.json();
+
+                if (res.ok && result.success) {
+                    contactForm.style.display = 'none';
+                    contactSuccess.style.display = 'block';
+                    contactSuccess.style.animation = 'fadeInUp 0.5s ease';
+                } else {
+                    alert(result.error || 'Erreur lors de l\'envoi du message.');
+                    resetButton();
+                }
+            } catch (err) {
+                alert('Erreur de connexion au serveur. Veuillez réessayer.');
+                resetButton();
+            }
+        });
+
+        function resetButton() {
+            const btnText = submitBtn.querySelector('.btn-text');
+            const btnIcon = submitBtn.querySelector('.btn-icon');
+            const btnSpinner = submitBtn.querySelector('.btn-spinner');
+            btnText.textContent = 'ENVOYER LE MESSAGE';
+            btnIcon.style.display = 'inline-block';
+            btnSpinner.style.display = 'none';
+            submitBtn.disabled = false;
+            submitBtn.style.opacity = '1';
+        }
+
+        function resetContactForm() {
+            contactForm.reset();
+            contactForm.style.display = 'block';
+            contactSuccess.style.display = 'none';
+            resetButton();
+        }
+    </script>
+    <style>
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</body>
+</html>

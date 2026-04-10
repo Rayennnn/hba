@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBA Academy - Centre de Formation Professionnelle</title>
+    <meta name="description"
+        content="HBA Academy est un centre de formation professionnelle offrant des cours de qualité pour développer vos compétences et booster votre carrière.">
+    <link rel="icon" type="image/png" href="image/cover-copy.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ===================== NAVBAR ===================== -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="#" class="navbar-logo">
+                <img src="image/logo.png" alt="HBA Academy Logo" class="logo-img">
+            </a>
+            <div class="navbar-links" id="navLinks">
+                <a href="#" class="nav-link active">ACCUEIL</a>
+                <a href="#about" class="nav-link">À PROPOS</a>
+                <a href="#courses" class="nav-link">FORMATIONS</a>
+                <a href="contact.html" class="nav-link">CONTACT</a>
+            </div>
+            <div class="navbar-actions">
+                <a href="connexion.html" class="btn-signup">
+                    SE CONNECTER
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <section class="hero" id="hero">
+        <div class="hero-grid-bg"></div>
+        <div class="hero-container">
+            <!-- Hero content -->
+            <div class="hero-content">
+                <h1 class="hero-title reveal-up">
+                    Développez vos compétences<br>
+                    <span class="hero-title-accent">Nouvelles opportunités.</span>
+                </h1>
+                <p class="hero-description reveal-up">
+                    HBA Academy vous offre une expérience d'apprentissage complète qui vous aide à acquérir des
+                    compétences concrètes, prêtes pour le marché du travail, et à franchir la prochaine étape de votre
+                    carrière.
+                </p>
+                <a href="#courses" class="btn-primary hero-cta reveal-up">
+                    DÉCOUVRIR NOS FORMATIONS
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FEATURED COURSES ===================== -->
+    <section class="featured-courses" id="featured">
+        <div class="container">
+            <h2 class="section-title reveal-up">Nos formations tendance</h2>
+            <div class="courses-grid featured-grid">
+                <!-- Course 1 -->
+                <div class="course-card reveal-up">
+                    <div class="course-image">
+                        <img src="image/course_web_dev.png" alt="Développement Web Full-Stack" loading="lazy">
+                        <span class="course-badge-tag">Développement</span>
+                    </div>
+                    <div class="course-meta">
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg> 40 heures</span>
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg> 30 Leçons</span>
+                        <span class="course-rating"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                            </svg> 4.9</span>
+                    </div>
+                    <h3 class="course-title">Développement Web Full-Stack</h3>
+                    <a href="formations/developpement-web.html" class="btn-outline course-btn">VOIR LA FORMATION</a>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card reveal-up">
+                    <div class="course-image">
+                        <img src="image/course_cloud.png" alt="Cloud Computing & DevOps" loading="lazy">
+                        <span class="course-badge-tag">Cloud</span>
+                    </div>
+                    <div class="course-meta">
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg> 35 heures</span>
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg> 25 Leçons</span>
+                        <span class="course-rating"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                            </svg> 5.0</span>
+                    </div>
+                    <h3 class="course-title">Cloud Computing & DevOps</h3>
+                    <a href="formations/cloud-computing.html" class="btn-outline course-btn">VOIR LA FORMATION</a>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="course-card reveal-up">
+                    <div class="course-image">
+                        <img src="image/course_data_analytics.png" alt="Data Analytics Professionnel" loading="lazy">
+                        <span class="course-badge-tag">Data</span>
+                    </div>
+                    <div class="course-meta">
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg> 30 heures</span>
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg> 20 Leçons</span>
+                        <span class="course-rating"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                            </svg> 4.8</span>
+                    </div>
+                    <h3 class="course-title">Data Analytics Professionnel</h3>
+                    <a href="formations/data-analytics.html" class="btn-outline course-btn">VOIR LA FORMATION</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== EXPLORE COURSES (TABS) ===================== -->
+    <section class="explore-courses" id="courses">
+        <div class="container">
+            <h2 class="section-title reveal-up">Explorez nos formations</h2>
+            <div class="course-tabs reveal-up" id="domainTabs">
+                <!-- Group 1: Développement -->
+                <div class="domain-group">
+                    <button class="domain-btn" data-domain="dev">Développement</button>
+                    <div class="sub-options">
+                        <button class="tab-btn" data-category="python">Python</button>
+                        <button class="tab-btn" data-category="web">Web</button>
+                    </div>
+                </div>
+
+                <!-- Group 2: Design -->
+                <div class="domain-group">
+                    <button class="domain-btn" data-domain="design">Design</button>
+                    <div class="sub-options">
+                        <button class="tab-btn" data-category="ux/ui">UX/UI</button>
+                        <button class="tab-btn" data-category="photoshop">Photoshop</button>
+                    </div>
+                </div>
+
+                <!-- Group 3: Marketing -->
+                <div class="domain-group">
+                    <button class="domain-btn" data-domain="marketing">Marketing</button>
+                    <div class="sub-options">
+                        <button class="tab-btn" data-category="digital">Digital</button>
+                    </div>
+                </div>
+
+                <!-- Group 4: Data & IA -->
+                <div class="domain-group">
+                    <button class="domain-btn" data-domain="data">Data & IA</button>
+                    <div class="sub-options">
+                        <button class="tab-btn" data-category="ia-ml">IA/ML</button>
+                        <button class="tab-btn" data-category="analytics">Analytics</button>
+                    </div>
+                </div>
+
+                <!-- Group 5: Management -->
+                <div class="domain-group">
+                    <button class="domain-btn" data-domain="management">Management</button>
+                    <div class="sub-options">
+                        <button class="tab-btn" data-category="projets">Projets</button>
+                    </div>
+                </div>
+            </div>
+            <div class="courses-grid explore-grid" id="courseGrid">
+                <!-- Course items with data-category -->
+                <div class="course-card reveal-up" data-category="ia-ml">
+                    <div class="course-image">
+                        <img src="image/course_data_analytics.png" alt="IA & Machine Learning" loading="lazy">
+                        <span class="course-badge-tag">IA & Machine Learning</span>
+                    </div>
+                    <div class="course-meta">
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg> 45 heures</span>
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg> 35 Leçons</span>
+                        <span class="course-rating"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                            </svg> 5.0</span>
+                    </div>
+                    <h3 class="course-title">IA & Machine Learning</h3>
+                    <a href="formations/ia-machine-learning.html" class="btn-outline course-btn">VOIR LA FORMATION</a>
+                </div>
+
+                <div class="course-card reveal-up" data-category="digital">
+                    <div class="course-image">
+                        <img src="image/course_marketing.png" alt="Marketing Digital" loading="lazy">
+                        <span class="course-badge-tag">Marketing Digital</span>
+                    </div>
+                    <div class="course-meta">
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg> 25 heures</span>
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg> 20 Leçons</span>
+                        <span class="course-rating"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                            </svg> 4.7</span>
+                    </div>
+                    <h3 class="course-title">Marketing Digital Mastery</h3>
+                    <a href="formations/marketing-digital.html" class="btn-outline course-btn">VOIR LA FORMATION</a>
+                </div>
+
+                <div class="course-card reveal-up" data-category="ux/ui">
+                    <div class="course-image">
+                        <img src="image/course_design.png" alt="UI/UX Design Essentials" loading="lazy">
+                        <span class="course-badge-tag">UI/UX Design</span>
+                    </div>
+                    <div class="course-meta">
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg> 30 heures</span>
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg> 22 Leçons</span>
+                        <span class="course-rating"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                            </svg> 4.9</span>
+                    </div>
+                    <h3 class="course-title">UI/UX Design Essentials</h3>
+                    <a href="formations/ui-ux-design.html" class="btn-outline course-btn">VOIR LA FORMATION</a>
+                </div>
+
+                <!-- New Course for Photoshop -->
+                <div class="course-card reveal-up" data-category="photoshop">
+                    <div class="course-image">
+                        <img src="image/course_design.png" alt="Maîtriser Photoshop" loading="lazy">
+                        <span class="course-badge-tag">Design Graphique</span>
+                    </div>
+                    <div class="course-meta">
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg> 25 heures</span>
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg> 18 Leçons</span>
+                        <span class="course-rating"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                            </svg> 4.8</span>
+                    </div>
+                    <h3 class="course-title">Maîtriser Adobe Photoshop</h3>
+                    <a href="formations/ui-ux-design.html" class="btn-outline course-btn">VOIR LA FORMATION</a>
+                </div>
+
+                <div class="course-card reveal-up" data-category="python">
+                    <div class="course-image">
+                        <img src="image/course_web_dev.png" alt="Python pour débutants" loading="lazy">
+                        <span class="course-badge-tag">Développement Python</span>
+                    </div>
+                    <div class="course-meta">
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg> 20 heures</span>
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg> 18 Leçons</span>
+                        <span class="course-rating"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                            </svg> 4.8</span>
+                    </div>
+                    <h3 class="course-title">Python pour Débutants</h3>
+                    <a href="formations/python-debutants.html" class="btn-outline course-btn">VOIR LA FORMATION</a>
+                </div>
+
+                <div class="course-card reveal-up" data-category="web">
+                    <div class="course-image">
+                        <img src="image/course_cloud.png" alt="Front-End Development" loading="lazy">
+                        <span class="course-badge-tag">Développement Web</span>
+                    </div>
+                    <div class="course-meta">
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg> 35 heures</span>
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg> 28 Leçons</span>
+                        <span class="course-rating"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                            </svg> 4.6</span>
+                    </div>
+                    <h3 class="course-title">Front-End Development</h3>
+                    <a href="formations/frontend-development.html" class="btn-outline course-btn">VOIR LA FORMATION</a>
+                </div>
+
+                <div class="course-card reveal-up" data-category="projets">
+                    <div class="course-image">
+                        <img src="image/course_marketing.png" alt="Gestion de Projet" loading="lazy">
+                        <span class="course-badge-tag">Gestion de Projets</span>
+                    </div>
+                    <div class="course-meta">
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg> 20 heures</span>
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg> 15 Leçons</span>
+                        <span class="course-rating"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                            </svg> 4.9</span>
+                    </div>
+                    <h3 class="course-title">Gestion de Projet Professionnel</h3>
+                    <a href="formations/gestion-projet.html" class="btn-outline course-btn">VOIR LA FORMATION</a>
+                </div>
+            </div>
+            <div class="text-center reveal-up">
+                <a href="formations.html" class="btn-primary">
+                    VOIR TOUTES LES FORMATIONS
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== À PROPOS SECTION ===================== -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <!-- Left: Text content -->
+                <div class="about-content reveal-up">
+                    <span class="about-eyebrow">À PROPOS DE NOUS</span>
+                    <h2 class="about-title">Former les talents<br><span class="about-title-accent">de demain.</span>
+                    </h2>
+                    <p class="about-description">
+                        HBA Academy est un centre de formation professionnelle fondé avec une mission claire : rendre
+                        l'excellence accessible. Nous croyons que chaque individu mérite d'acquérir des compétences
+                        concrètes, reconnues par le marché du travail.
+                    </p>
+                    <p class="about-description">
+                        Nos formateurs sont des experts actifs dans leurs domaines, garantissant un enseignement ancré
+                        dans la réalité professionnelle d'aujourd'hui.
+                    </p>
+
+                    <!-- Stats row -->
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <span class="about-stat-number">500+</span>
+                            <span class="about-stat-label">Étudiants formés</span>
+                        </div>
+                        <div class="about-stat">
+                            <span class="about-stat-number">50+</span>
+                            <span class="about-stat-label">Formateurs experts</span>
+                        </div>
+                        <div class="about-stat">
+                            <span class="about-stat-number">98%</span>
+                            <span class="about-stat-label">Taux de satisfaction</span>
+                        </div>
+                    </div>
+
+                    <a href="#courses" class="btn-primary about-cta">
+                        DÉCOUVRIR NOS FORMATIONS
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Right: Values cards -->
+                <div class="about-values reveal-up">
+                    <div class="value-card">
+                        <div class="value-icon" style="background:rgba(74,179,244,0.1);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4AB3F4"
+                                stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                <polyline points="22 4 12 14.01 9 11.01" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="value-title">Excellence pédagogique</h4>
+                            <p class="value-desc">Des programmes conçus par des professionnels, mis à jour régulièrement
+                                pour coller aux réalités du marché.</p>
+                        </div>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon" style="background:rgba(139,92,246,0.1);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6"
+                                stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="value-title">Accompagnement personnalisé</h4>
+                            <p class="value-desc">Chaque étudiant bénéficie d'un suivi individuel pour maximiser sa
+                                progression et atteindre ses objectifs.</p>
+                        </div>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon" style="background:rgba(16,185,129,0.1);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981"
+                                stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2" />
+                                <line x1="8" y1="21" x2="16" y2="21" />
+                                <line x1="12" y1="17" x2="12" y2="21" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="value-title">Formations certifiantes</h4>
+                            <p class="value-desc">Obtenez un certificat reconnu à l'issue de chaque formation, valorisé
+                                par les recruteurs nationaux et internationaux.</p>
+                        </div>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon" style="background:rgba(245,158,11,0.1);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f59e0b"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="2" y1="12" x2="22" y2="12" />
+                                <path
+                                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="value-title">Présentiel & À distance</h4>
+                            <p class="value-desc">Flexibilité totale : choisissez le mode d'apprentissage qui correspond
+                                à votre rythme et à votre localisation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CTA SECTION ===================== -->
+    <section class="cta-section" id="cta">
+        <div class="container">
+            <div class="cta-content reveal-up">
+                <h2 class="cta-title">Développez vos compétences.<br>Débloquez de nouvelles opportunités.</h2>
+                <p class="cta-description">Rejoignez HBA Academy et accédez à des formations de qualité dispensées par
+                    des experts du domaine.</p>
+                <a href="#courses" class="btn-cta">
+                    DÉCOUVRIR NOS FORMATIONS
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FAQ SECTION ===================== -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <h2 class="section-title reveal-up">Questions fréquemment posées</h2>
+            <div class="faq-list">
+                <div class="faq-item reveal-up">
+                    <button class="faq-question" id="faq-q1">
+                        <span>Comment puis-je m'inscrire à une formation ?</span>
+                        <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Vous pouvez vous inscrire directement sur notre site en cliquant sur le bouton "S'inscrire"
+                            de la formation souhaitée. Vous pouvez également nous contacter par téléphone ou par email
+                            pour obtenir plus d'informations.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal-up">
+                    <button class="faq-question" id="faq-q2">
+                        <span>Quels sont les modes de paiement acceptés ?</span>
+                        <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Nous acceptons le paiement en espèces, par virement bancaire, et par CCP. Des facilités de
+                            paiement en plusieurs tranches sont disponibles pour certaines formations.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal-up">
+                    <button class="faq-question" id="faq-q3">
+                        <span>Les formations sont-elles certifiantes ?</span>
+                        <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Oui, toutes nos formations sont sanctionnées par un certificat de réussite HBA Academy.
+                            Certaines formations préparent également à des certifications internationales reconnues.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal-up">
+                    <button class="faq-question" id="faq-q4">
+                        <span>Puis-je suivre une formation à distance ?</span>
+                        <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Oui, nous proposons des formations en présentiel et à distance. Les formations à distance
+                            sont dispensées en direct via des outils de visioconférence avec un suivi personnalisé.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal-up">
+                    <button class="faq-question" id="faq-q5">
+                        <span>Quels sont les prérequis pour s'inscrire ?</span>
+                        <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Les prérequis varient selon la formation choisie. La plupart de nos formations pour débutants
+                            n'exigent aucun prérequis technique particulier. Consultez la page de chaque formation pour
+                            les détails.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="image/logo.png" alt="HBA Academy" class="footer-logo">
+                    <p class="footer-description">HBA Academy est un centre de formation professionnelle dédié à
+                        l'excellence. Nous formons les talents de demain avec des programmes innovants et des formateurs
+                        experts.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                <rect x="2" y="9" width="4" height="12" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="white" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-links-group">
+                    <h4 class="footer-heading">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Accueil</a></li>
+                        <li><a href="#about">À propos</a></li>
+                        <li><a href="#courses">Formations</a></li>
+                        <li><a href="#about">À propos</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-group">
+                    <h4 class="footer-heading">Formations</h4>
+                    <ul class="footer-links">
+                        <li><a href="formations/developpement-web.html">Développement Web</a></li>
+                        <li><a href="formations/ui-ux-design.html">Design UI/UX</a></li>
+                        <li><a href="formations/marketing-digital.html">Marketing Digital</a></li>
+                        <li><a href="formations/ia-machine-learning.html">Data & IA</a></li>
+                        <li><a href="formations/cloud-computing.html">Cloud Computing</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-newsletter">
+                    <h4 class="footer-heading">Newsletter</h4>
+                    <p>Inscrivez-vous pour recevoir nos dernières actualités et offres.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Votre adresse email" class="newsletter-input" required>
+                        <button type="submit" class="newsletter-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13" />
+                                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 HBA Academy. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

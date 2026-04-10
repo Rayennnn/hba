@@ -1,0 +1,367 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - HBA Academy</title>
+    <link rel="icon" type="image/png" href="../image/cover-copy.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0f4f8;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: -20%;
+            width: 70%;
+            height: 160%;
+            background: radial-gradient(ellipse, rgba(74, 179, 244, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            animation: floatBg 15s ease-in-out infinite alternate;
+        }
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            right: -20%;
+            width: 70%;
+            height: 160%;
+            background: radial-gradient(ellipse, rgba(99, 102, 241, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+            animation: floatBg 18s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes floatBg {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(40px, -30px) rotate(5deg); }
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 440px;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 24px;
+            padding: 48px 40px;
+            box-shadow:
+                0 4px 6px rgba(0, 0, 0, 0.02),
+                0 20px 60px rgba(74, 179, 244, 0.08),
+                0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .login-logo img {
+            height: 48px;
+            margin-bottom: 16px;
+        }
+        .login-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+        }
+        .login-logo p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+        .input-wrapper {
+            position: relative;
+        }
+        .input-wrapper svg {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            transition: color 0.3s;
+        }
+        .form-input {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            color: #1a1a2e;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            border-color: #4AB3F4;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(74, 179, 244, 0.12);
+        }
+        .form-input:focus + svg,
+        .form-input:focus ~ svg { color: #4AB3F4; }
+        .form-input::placeholder { color: #94a3b8; }
+
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            padding: 4px;
+            transition: color 0.3s;
+        }
+        .password-toggle:hover { color: #4AB3F4; }
+
+        .btn-login {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #4AB3F4, #2196F3);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(74, 179, 244, 0.35);
+        }
+        .btn-login:active { transform: translateY(0); }
+        .btn-login:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-login .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2.5px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        .btn-login.loading .spinner { display: block; }
+        .btn-login.loading .btn-text { display: none; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .error-message {
+            display: none;
+            padding: 12px 16px;
+            background: #fef2f2;
+            border: 1px solid #fee2e2;
+            border-radius: 10px;
+            color: #dc2626;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            animation: shake 0.4s ease;
+        }
+        .error-message.show { display: flex; align-items: center; gap: 8px; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 24px;
+        }
+        .login-footer a {
+            color: #4AB3F4;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .login-footer a:hover { color: #2196F3; }
+
+        /* Decorative dots */
+        .deco-dots {
+            position: absolute;
+            opacity: 0.15;
+        }
+        .deco-dots.top-left { top: 30px; left: 30px; }
+        .deco-dots.bottom-right { bottom: 30px; right: 30px; }
+
+        @media (max-width: 480px) {
+            .login-card { padding: 36px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative -->
+    <svg class="deco-dots top-left" width="60" height="60" viewBox="0 0 60 60">
+        <circle cx="5" cy="5" r="3" fill="#4AB3F4"/><circle cx="25" cy="5" r="3" fill="#4AB3F4"/>
+        <circle cx="45" cy="5" r="3" fill="#4AB3F4"/><circle cx="5" cy="25" r="3" fill="#4AB3F4"/>
+        <circle cx="25" cy="25" r="3" fill="#4AB3F4"/><circle cx="45" cy="25" r="3" fill="#4AB3F4"/>
+        <circle cx="5" cy="45" r="3" fill="#4AB3F4"/><circle cx="25" cy="45" r="3" fill="#4AB3F4"/>
+        <circle cx="45" cy="45" r="3" fill="#4AB3F4"/>
+    </svg>
+    <svg class="deco-dots bottom-right" width="60" height="60" viewBox="0 0 60 60">
+        <circle cx="5" cy="5" r="3" fill="#6366f1"/><circle cx="25" cy="5" r="3" fill="#6366f1"/>
+        <circle cx="45" cy="5" r="3" fill="#6366f1"/><circle cx="5" cy="25" r="3" fill="#6366f1"/>
+        <circle cx="25" cy="25" r="3" fill="#6366f1"/><circle cx="45" cy="25" r="3" fill="#6366f1"/>
+        <circle cx="5" cy="45" r="3" fill="#6366f1"/><circle cx="25" cy="45" r="3" fill="#6366f1"/>
+        <circle cx="45" cy="45" r="3" fill="#6366f1"/>
+    </svg>
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-logo">
+                <img src="../image/logo.png" alt="HBA Academy">
+                <h1>Espace Admin</h1>
+                <p>Connectez-vous pour accÃ©der au dashboard</p>
+            </div>
+
+            <div class="error-message" id="errorMsg">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                <span id="errorText">Email ou mot de passe incorrect.</span>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Adresse email</label>
+                    <div class="input-wrapper">
+                        <input type="email" class="form-input" id="email" placeholder="admin@hba-academy.com" required autocomplete="email">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <div class="input-wrapper">
+                        <input type="password" class="form-input" id="password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required autocomplete="current-password">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        <button type="button" class="password-toggle" id="togglePassword">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login" id="btnLogin">
+                    <span class="btn-text">Se connecter</span>
+                    <div class="spinner"></div>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <a href="../index.html">â† Retour au site</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle password
+        document.getElementById('togglePassword').addEventListener('click', () => {
+            const pwd = document.getElementById('password');
+            pwd.type = pwd.type === 'password' ? 'text' : 'password';
+        });
+
+        // Login form
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const btn = document.getElementById('btnLogin');
+            const errorMsg = document.getElementById('errorMsg');
+            const errorText = document.getElementById('errorText');
+
+            errorMsg.classList.remove('show');
+            btn.classList.add('loading');
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        email: document.getElementById('email').value,
+                        password: document.getElementById('password').value
+                    })
+                });
+
+                const data = await res.json();
+
+                if (res.ok && data.success) {
+                    btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>';
+                    btn.style.background = '#10b981';
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 600);
+                } else {
+                    errorText.textContent = data.error || 'Email ou mot de passe incorrect.';
+                    errorMsg.classList.add('show');
+                    btn.classList.remove('loading');
+                    btn.disabled = false;
+                }
+            } catch (err) {
+                errorText.textContent = 'Erreur de connexion au serveur.';
+                errorMsg.classList.add('show');
+                btn.classList.remove('loading');
+                btn.disabled = false;
+            }
+        });
+
+        // Check if already logged in
+        (async () => {
+            try {
+                const res = await fetch('/api/admin/me', { credentials: 'include' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.authenticated) window.location.href = 'dashboard.html';
+                }
+            } catch (e) {}
+        })();
+    </script>
+</body>
+</html>

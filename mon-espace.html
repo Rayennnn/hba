@@ -1,0 +1,508 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Espace - HBA Academy</title>
+    <meta name="description" content="Votre espace personnel HBA Academy. Suivez vos inscriptions et votre progression.">
+    <link rel="icon" type="image/png" href="image/cover-copy.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .espace-hero {
+            padding: 140px 0 60px;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e3f2fd 50%, #f0f8ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .espace-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 60%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(74, 179, 244, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .espace-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .profile-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4AB3F4, #2196F3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            flex-shrink: 0;
+        }
+        .profile-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1a1a2e;
+        }
+        .profile-email {
+            color: #777;
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+        .btn-logout {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            border-radius: 100px;
+            border: 2px solid #e8e8e8;
+            background: #fff;
+            color: #777;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+        .btn-logout:hover {
+            border-color: #dc2626;
+            color: #dc2626;
+            background: #fef2f2;
+        }
+
+        .espace-section {
+            padding: 60px 0 100px;
+            background: #fff;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: #f8fafc;
+            border: 1px solid #e8e8e8;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+        }
+        .stat-card-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #4AB3F4;
+        }
+        .stat-card-label {
+            font-size: 0.85rem;
+            color: #777;
+            margin-top: 4px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .section-header h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .inscriptions-table {
+            background: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .inscriptions-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .inscriptions-table th {
+            background: #f8fafc;
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        .inscriptions-table td {
+            padding: 16px 20px;
+            font-size: 0.92rem;
+            color: #333;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .inscriptions-table tr:last-child td {
+            border-bottom: none;
+        }
+        .inscriptions-table tr:hover td {
+            background: #fafbfc;
+        }
+
+        .statut-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            border-radius: 100px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+        .statut-badge::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+        }
+        .statut-nouveau { background: #eff6ff; color: #2563eb; }
+        .statut-nouveau::before { background: #2563eb; }
+        .statut-contacte { background: #fff7ed; color: #ea580c; }
+        .statut-contacte::before { background: #ea580c; }
+        .statut-confirme { background: #ecfdf5; color: #059669; }
+        .statut-confirme::before { background: #059669; }
+        .statut-annule { background: #fef2f2; color: #dc2626; }
+        .statut-annule::before { background: #dc2626; }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 24px;
+            background: #f8fafc;
+            border: 1px solid #e8e8e8;
+            border-radius: 16px;
+        }
+        .empty-state-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(74, 179, 244, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .empty-state-icon svg {
+            color: #4AB3F4;
+        }
+        .empty-state h3 {
+            font-size: 1.2rem;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+        .empty-state p {
+            color: #777;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .loading-state {
+            text-align: center;
+            padding: 60px 24px;
+        }
+        .loading-state p {
+            color: #777;
+            margin-top: 16px;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .inscriptions-table { overflow-x: auto; }
+            .inscriptions-table table { min-width: 600px; }
+            .profile-header { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo"><img src="image/logo.png" alt="HBA Academy Logo" class="logo-img"></a>
+            <div class="navbar-links" id="navLinks">
+                <a href="index.html" class="nav-link">ACCUEIL</a>
+                <a href="index.html#about" class="nav-link">À PROPOS</a>
+                <a href="formations.html" class="nav-link">FORMATIONS</a>
+                <a href="index.html#blog" class="nav-link">BLOG</a>
+                <a href="contact.html" class="nav-link">CONTACT</a>
+            </div>
+            <div class="navbar-actions">
+                <a href="index.html#contact" class="nav-link nav-contact">CONTACT</a>
+                <a href="mon-espace.html" class="btn-signup" id="navUserBtn">
+                    MON ESPACE
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="espace-hero">
+        <div class="container">
+            <div class="profile-header reveal-up" id="profileHeader" style="display:none;">
+                <div class="profile-info">
+                    <div class="profile-avatar" id="profileAvatar">--</div>
+                    <div>
+                        <h1 class="profile-name" id="profileName">Chargement...</h1>
+                        <p class="profile-email" id="profileEmail"></p>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn" onclick="logout()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Se déconnecter
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="espace-section">
+        <div class="container">
+            <!-- Loading -->
+            <div class="loading-state" id="loadingState">
+                <svg width="40" height="40" viewBox="0 0 24 24" style="animation:spin 0.8s linear infinite"><circle cx="12" cy="12" r="10" fill="none" stroke="#4AB3F4" stroke-width="2" stroke-dasharray="40 60"/></svg>
+                <p>Chargement de votre espace...</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-row" id="statsRow" style="display:none;"></div>
+
+            <!-- Inscriptions -->
+            <div id="inscriptionsSection" style="display:none;">
+                <div class="section-header">
+                    <h2>Mes inscriptions aux formations</h2>
+                    <a href="inscription.html" class="btn-primary" style="padding:12px 24px; font-size:0.82rem;">
+                        S'INSCRIRE À UNE FORMATION
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </a>
+                </div>
+                <div id="inscriptionsContent"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="image/logo.png" alt="HBA Academy" class="footer-logo">
+                    <p class="footer-description">HBA Academy est un centre de formation professionnelle dédié à l'excellence.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-link" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4 class="footer-heading">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="formations.html">Formations</a></li>
+                        <li><a href="index.html#blog">Blog</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4 class="footer-heading">Formations</h4>
+                    <ul class="footer-links">
+                        <li><a href="formations/developpement-web.html">Développement Web</a></li>
+                        <li><a href="formations/ui-ux-design.html">Design UI/UX</a></li>
+                        <li><a href="formations/marketing-digital.html">Marketing Digital</a></li>
+                        <li><a href="formations/ia-machine-learning.html">Data & IA</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4 class="footer-heading">Newsletter</h4>
+                    <p>Recevez nos dernières actualités.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Votre email" class="newsletter-input" required>
+                        <button type="submit" class="newsletter-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 HBA Academy. Tous droits réservés.</p></div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Auto-redirect to server if opened from file://
+        if (window.location.protocol === 'file:') {
+            window.location.href = 'http://localhost:3000/mon-espace.html' + window.location.search;
+        }
+
+        const baseUrl = '';
+
+        async function init() {
+            try {
+                const res = await fetch(baseUrl + '/api/clients/me', { credentials: 'include' });
+                const data = await res.json();
+
+                if (!data.authenticated) {
+                    window.location.href = 'connexion.html';
+                    return;
+                }
+
+                const client = data.client;
+                const initials = (client.prenom[0] + client.nom[0]).toUpperCase();
+
+                document.getElementById('profileAvatar').textContent = initials;
+                document.getElementById('profileName').textContent = client.prenom + ' ' + client.nom;
+                document.getElementById('profileEmail').textContent = client.email;
+                document.getElementById('profileHeader').style.display = 'flex';
+
+                // Load inscriptions
+                loadInscriptions();
+
+            } catch (err) {
+                console.error('Auth check failed:', err);
+                window.location.href = 'connexion.html';
+            }
+        }
+
+        async function loadInscriptions() {
+            try {
+                const res = await fetch(baseUrl + '/api/clients/inscriptions', { credentials: 'include' });
+                const inscriptions = await res.json();
+
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('inscriptionsSection').style.display = 'block';
+
+                // Stats
+                const statsRow = document.getElementById('statsRow');
+                const total = inscriptions.length;
+                const confirmed = inscriptions.filter(i => i.statut === 'Confirmé').length;
+                const pending = inscriptions.filter(i => i.statut === 'Nouveau' || i.statut === 'Contacté').length;
+
+                statsRow.innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-card-value">${total}</div>
+                        <div class="stat-card-label">Inscriptions totales</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-value">${confirmed}</div>
+                        <div class="stat-card-label">Confirmées</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-value">${pending}</div>
+                        <div class="stat-card-label">En attente</div>
+                    </div>
+                `;
+                statsRow.style.display = 'grid';
+
+                const content = document.getElementById('inscriptionsContent');
+
+                if (total === 0) {
+                    content.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-state-icon">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                </svg>
+                            </div>
+                            <h3>Aucune inscription pour le moment</h3>
+                            <p>Explorez nos formations disponibles et inscrivez-vous pour commencer votre parcours d'apprentissage.</p>
+                            <a href="formations.html" class="btn-primary" style="padding:14px 32px; font-size:0.85rem;">
+                                VOIR LES FORMATIONS
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                let tableHTML = `
+                    <div class="inscriptions-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Formation</th>
+                                    <th>Date d'inscription</th>
+                                    <th>Mode</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+
+                inscriptions.forEach(insc => {
+                    const date = new Date(insc.date_inscription).toLocaleDateString('fr-FR', {
+                        day: 'numeric', month: 'long', year: 'numeric'
+                    });
+                    const mode = {
+                        'presentiel': 'Présentiel',
+                        'distance': 'À distance',
+                        'hybride': 'Hybride'
+                    }[insc.mode] || insc.mode;
+
+                    const statusClass = {
+                        'Nouveau': 'statut-nouveau',
+                        'Contacté': 'statut-contacte',
+                        'Confirmé': 'statut-confirme',
+                        'Annulé': 'statut-annule'
+                    }[insc.statut] || 'statut-nouveau';
+
+                    tableHTML += `
+                        <tr>
+                            <td><strong>${insc.formation_label || insc.formation}</strong></td>
+                            <td>${date}</td>
+                            <td>${mode}</td>
+                            <td><span class="statut-badge ${statusClass}">${insc.statut}</span></td>
+                        </tr>
+                    `;
+                });
+
+                tableHTML += '</tbody></table></div>';
+                content.innerHTML = tableHTML;
+
+            } catch (err) {
+                console.error('Load inscriptions failed:', err);
+                document.getElementById('loadingState').innerHTML = '<p style="color:#dc2626;">Erreur de chargement. Veuillez rafraîchir la page.</p>';
+            }
+        }
+
+        async function logout() {
+            try {
+                await fetch(baseUrl + '/api/clients/logout', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+            } catch (e) {}
+            window.location.href = 'connexion.html';
+        }
+
+        init();
+    </script>
+</body>
+</html>

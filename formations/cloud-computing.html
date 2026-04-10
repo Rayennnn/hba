@@ -1,0 +1,372 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Computing &amp; DevOps - HBA Academy</title>
+    <meta name="description" content="Formation Cloud Computing et DevOps : AWS, Docker, Kubernetes, CI/CD. Maîtrisez le cloud avec HBA Academy.">
+    <link rel="icon" type="image/png" href="../image/cover-copy.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="../index.html" class="navbar-logo"><img src="../image/logo.png" alt="HBA Academy Logo" class="logo-img"></a>
+            <div class="navbar-links" id="navLinks">
+                <a href="../index.html" class="nav-link">ACCUEIL</a>
+                <a href="../index.html#about" class="nav-link">À PROPOS</a>
+                <a href="../formations.html" class="nav-link active">FORMATIONS</a>
+                <a href="../index.html#blog" class="nav-link">BLOG</a>
+                <a href="../contact.html" class="nav-link">CONTACT</a>
+            </div>
+            <div class="navbar-actions">
+                <a href="../index.html#contact" class="nav-link nav-contact">CONTACT</a>
+                <a href="../connexion.html" class="btn-signup">SE CONNECTER <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <!-- COURSE HERO -->
+    <section class="course-detail-hero">
+        <div class="container">
+            <div class="course-detail-grid">
+                <div class="course-detail-image reveal-up">
+                    <img src="../image/course_cloud.png" alt="Cloud Computing &amp; DevOps">
+                </div>
+                <div class="course-detail-info">
+                    <div class="breadcrumb reveal-up">
+                        <a href="../formations.html">Formations</a>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                        <span>Cloud Computing &amp; DevOps</span>
+                    </div>
+                    <h1 class="course-detail-title reveal-up">Cloud Computing &amp; DevOps</h1>
+                    <div class="course-detail-stars reveal-up">
+                        <div class="stars">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="#F5A623"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="#F5A623"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="#F5A623"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="#F5A623"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="#F5A623"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                        <span class="review-count">72 avis</span>
+                        <span class="student-count">|&nbsp; 195 Étudiants inscrits</span>
+                    </div>
+                    <div class="course-detail-tutor reveal-up">
+                        <span>Une formation par <strong>Karim Hadji</strong></span>
+                        <p class="tutor-role">Expert en développement web & formateur senior chez HBA Academy</p>
+                    </div>
+
+                    <a href="../inscription.html?formation=cloud-computing" class="btn-primary btn-full reveal-up">
+                        S'INSCRIRE À CETTE FORMATION
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSE CONTENT -->
+    <section class="course-detail-content">
+        <div class="container">
+            <div class="course-content-grid">
+                <!-- LEFT: Overview + Modules + Instructor + Reviews -->
+                <div class="course-main">
+                    <!-- Overview -->
+                    <div class="content-block reveal-up">
+                        <h2 class="content-heading">Aperçu de la formation</h2>
+                        <p>Cette formation complète en Cloud Computing &amp; DevOps vous initie aux services cloud les plus utilisés (AWS, Azure) et aux pratiques DevOps modernes. Vous apprendrez à déployer, automatiser et gérer des infrastructures cloud à grande échelle.</p>
+                        <p>À la fin de cette formation, vous serez capable de concevoir des architectures cloud robustes, mettre en place des pipelines CI/CD, et conteneuriser vos applications avec Docker et Kubernetes.</p>
+                    </div>
+
+                    <!-- Modules -->
+                    <div class="content-block reveal-up">
+                        <h2 class="content-heading">Programme de la formation</h2>
+                        <div class="modules-list">
+                            <div class="module-item">
+                                <button class="module-header active">
+                                    <span>Module 1 : Fondamentaux du Cloud</span>
+                                    <svg class="module-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                                <div class="module-content" style="max-height: 300px;">
+                                    <ul>
+                                        <li>Introduction au cloud computing (IaaS, PaaS, SaaS)</li>
+                                        <li>Comparatif AWS, Azure, Google Cloud</li>
+                                        <li>Créer et configurer un compte AWS</li>
+                                        <li>Services de base : EC2, S3, IAM</li>
+                                        <li>Modèles de tarification et bonnes pratiques</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="module-item">
+                                <button class="module-header">
+                                    <span>Module 2 : Services AWS Avancés</span>
+                                    <svg class="module-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                                <div class="module-content">
+                                    <ul>
+                                        <li>Bases de données cloud : RDS, DynamoDB</li>
+                                        <li>Réseaux : VPC, Subnets, Security Groups</li>
+                                        <li>Serverless : Lambda, API Gateway</li>
+                                        <li>Stockage et CDN : S3 avancé, CloudFront</li>
+                                        <li>Monitoring avec CloudWatch</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="module-item">
+                                <button class="module-header">
+                                    <span>Module 3 : DevOps &amp; CI/CD</span>
+                                    <svg class="module-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                                <div class="module-content">
+                                    <ul>
+                                        <li>Principes DevOps et culture d'entreprise</li>
+                                        <li>Git avancé et gestion de versions</li>
+                                        <li>Pipelines CI/CD avec GitHub Actions</li>
+                                        <li>Infrastructure as Code avec Terraform</li>
+                                        <li>Automatisation des déploiements</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="module-item">
+                                <button class="module-header">
+                                    <span>Module 4 : Docker &amp; Kubernetes</span>
+                                    <svg class="module-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                                <div class="module-content">
+                                    <ul>
+                                        <li>Conteneurisation avec Docker</li>
+                                        <li>Création et gestion d'images Docker</li>
+                                        <li>Docker Compose pour environnements multi-services</li>
+                                        <li>Orchestration avec Kubernetes (EKS)</li>
+                                        <li>Déploiement d'applications conteneurisées</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="module-item">
+                                <button class="module-header">
+                                    <span>Module 5 : Projet Final</span>
+                                    <svg class="module-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                                <div class="module-content">
+                                    <ul>
+                                        <li>Conception d'une architecture cloud complète</li>
+                                        <li>Mise en place d'un pipeline CI/CD end-to-end</li>
+                                        <li>Conteneurisation et déploiement sur Kubernetes</li>
+                                        <li>Monitoring et logging en production</li>
+                                        <li>Présentation et soutenance du projet</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Instructor -->
+                    <div class="content-block reveal-up">
+                        <h2 class="content-heading">Votre formateur</h2>
+                        <div class="instructor-card">
+                            <div class="instructor-avatar">
+                                <div class="avatar-placeholder">KH</div>
+                            </div>
+                            <div class="instructor-info">
+                                <h3>Karim Hadji</h3>
+                                <p class="instructor-role">Architecte Cloud &amp; DevOps</p>
+                                <p class="instructor-bio">Avec 8 ans d'expérience en architecture cloud et DevOps, Karim a accompagné de nombreuses entreprises dans leur migration vers le cloud. Certifié AWS Solutions Architect, il partage son expertise avec passion.</p>
+                                <div class="instructor-stats">
+                                    <span>5 Formations</span>
+                                    <span>300+ Étudiants</span>
+                                    <span>5.0 ★</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reviews -->
+                    <div class="content-block reveal-up">
+                        <h2 class="content-heading">Avis des étudiants</h2>
+                        <div class="reviews-list">
+                            <div class="review-card">
+                                <p class="review-text">Formation exceptionnelle ! Les TP sur AWS et Docker sont très concrets. J'ai décroché une certification AWS grâce à cette formation. Le formateur maîtrise parfaitement son sujet.</p>
+                                <div class="review-footer">
+                                    <div class="review-author">
+                                        <div class="author-avatar">YM</div>
+                                        <div>
+                                            <strong>Youcef Mebarki</strong>
+                                            <span>Ingénieur DevOps</span>
+                                        </div>
+                                    </div>
+                                    <div class="review-stars">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="review-card">
+                                <p class="review-text">Je suis passé de zéro à un niveau opérationnel en cloud en quelques semaines. Les labs pratiques sur Kubernetes m'ont vraiment aidé à comprendre l'orchestration des conteneurs.</p>
+                                <div class="review-footer">
+                                    <div class="review-author">
+                                        <div class="author-avatar">LB</div>
+                                        <div>
+                                            <strong>Lina Bouzid</strong>
+                                            <span>Administratrice Systèmes</span>
+                                        </div>
+                                    </div>
+                                    <div class="review-stars">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDEBAR -->
+                <aside class="course-sidebar">
+                    <div class="sidebar-card reveal-up">
+                        <h3 class="sidebar-title">Informations</h3>
+                        <ul class="sidebar-info-list">
+                            <li>
+                                <span class="info-label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Durée :</span>
+                                <span class="info-value">40 heures</span>
+                            </li>
+                            <li>
+                                <span class="info-label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg> Leçons :</span>
+                                <span class="info-value">25 Leçons</span>
+                            </li>
+                            <li>
+                                <span class="info-label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Niveau :</span>
+                                <span class="info-value">Intermédiaire</span>
+                            </li>
+                            <li>
+                                <span class="info-label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Langue :</span>
+                                <span class="info-value">Français</span>
+                            </li>
+                            <li>
+                                <span class="info-label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Fichiers :</span>
+                                <span class="info-value">20 fichiers</span>
+                            </li>
+                            <li>
+                                <span class="info-label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Mis à jour :</span>
+                                <span class="info-value">Mars 2026</span>
+                            </li>
+                            <li>
+                                <span class="info-label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Certificat :</span>
+                                <span class="info-value">Oui</span>
+                            </li>
+                        </ul>
+                        <a href="../inscription.html?formation=cloud-computing" class="btn-outline sidebar-btn">S'INSCRIRE MAINTENANT</a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- RELATED COURSES -->
+    <section class="related-courses">
+        <div class="container">
+            <h2 class="section-title reveal-up">Formations similaires</h2>
+            <div class="courses-grid featured-grid">
+                <div class="course-card reveal-up">
+                    <div class="course-image">
+                        <img src="../image/course_web_dev.png" alt="Développement Web Full-Stack" loading="lazy">
+                        <span class="course-badge-tag">Développement</span>
+                    </div>
+                    <div class="course-meta">
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 35 heures</span>
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg> 28 Leçons</span>
+                        <span class="course-rating"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.9</span>
+                    </div>
+                    <h3 class="course-title">Développement Web Full-Stack</h3>
+
+                    <a href="developpement-web.html" class="btn-outline course-btn">VOIR LA FORMATION</a>
+                </div>
+                <div class="course-card reveal-up">
+                    <div class="course-image">
+                        <img src="../image/course_web_dev.png" alt="Python pour Débutants" loading="lazy">
+                        <span class="course-badge-tag">Développement</span>
+                    </div>
+                    <div class="course-meta">
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 20 heures</span>
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg> 18 Leçons</span>
+                        <span class="course-rating"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.8</span>
+                    </div>
+                    <h3 class="course-title">Python pour Débutants</h3>
+
+                    <a href="python-debutants.html" class="btn-outline course-btn">VOIR LA FORMATION</a>
+                </div>
+                <div class="course-card reveal-up">
+                    <div class="course-image">
+                        <img src="../image/course_cloud.png" alt="Cloud Computing" loading="lazy">
+                        <span class="course-badge-tag">Cloud</span>
+                    </div>
+                    <div class="course-meta">
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 35 heures</span>
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg> 25 Leçons</span>
+                        <span class="course-rating"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F5A623"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 5.0</span>
+                    </div>
+                    <h3 class="course-title">Cloud Computing & DevOps</h3>
+
+                    <a href="cloud-computing.html" class="btn-outline course-btn">VOIR LA FORMATION</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="../image/logo.png" alt="HBA Academy" class="footer-logo">
+                    <p class="footer-description">HBA Academy est un centre de formation professionnelle dédié à l'excellence.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-link" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4 class="footer-heading">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="../index.html">Accueil</a></li>
+                        <li><a href="../formations.html">Formations</a></li>
+                        <li><a href="../index.html#blog">Blog</a></li>
+                        <li><a href="../index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4 class="footer-heading">Formations</h4>
+                    <ul class="footer-links">
+                        <li><a href="developpement-web.html">Développement Web</a></li>
+                        <li><a href="ui-ux-design.html">Design UI/UX</a></li>
+                        <li><a href="marketing-digital.html">Marketing Digital</a></li>
+                        <li><a href="ia-machine-learning.html">Data & IA</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4 class="footer-heading">Newsletter</h4>
+                    <p>Recevez nos dernières actualités.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Votre email" class="newsletter-input" required>
+                        <button type="submit" class="newsletter-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 HBA Academy. Tous droits réservés.</p></div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,2762 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - HBA Academy</title>
+    <link rel="icon" type="image/png" href="../image/cover-copy.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --sidebar-width: 260px;
+            --header-height: 72px;
+            --primary: #4AB3F4;
+            --primary-dark: #2196F3;
+            --bg: #f5f7fb;
+            --card-bg: #ffffff;
+            --text-dark: #1a1a2e;
+            --text-mid: #475569;
+            --text-light: #94a3b8;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #6366f1;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: #ffffff;
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-logo {
+            padding: 24px 28px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .sidebar-logo img {
+            height: 36px;
+        }
+        .sidebar-logo span {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        .sidebar-nav {
+            padding: 20px 16px;
+            flex: 1;
+        }
+        .nav-section-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-light);
+            padding: 8px 12px;
+            margin-top: 16px;
+        }
+        .nav-section-title:first-child { margin-top: 0; }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            color: var(--text-mid);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            margin-bottom: 4px;
+        }
+        .nav-item:hover {
+            background: rgba(74, 179, 244, 0.06);
+            color: var(--primary);
+        }
+        .nav-item.active {
+            background: rgba(74, 179, 244, 0.1);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .nav-item svg {
+            min-width: 20px;
+            opacity: 0.7;
+        }
+        .nav-item.active svg { opacity: 1; }
+
+        .sidebar-footer {
+            padding: 20px 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: sticky;
+            top: 0;
+            height: var(--header-height);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            z-index: 50;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            color: var(--text-mid);
+        }
+        .mobile-menu-btn:hover { background: var(--bg); }
+
+        .header-title h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .header-title p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-search {
+            position: relative;
+        }
+        .header-search input {
+            padding: 10px 16px 10px 40px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            outline: none;
+            width: 280px;
+            transition: all 0.3s;
+        }
+        .header-search input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 179, 244, 0.1);
+            background: #fff;
+        }
+        .header-search input::placeholder { color: var(--text-light); }
+        .header-search svg {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        .header-avatar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 12px 6px 6px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .header-avatar:hover { background: var(--bg); }
+        .avatar-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+        .avatar-info { line-height: 1.3; }
+        .avatar-info .name { font-weight: 600; font-size: 0.85rem; color: var(--text-dark); }
+        .avatar-info .role { font-size: 0.7rem; color: var(--text-light); }
+
+        /* ===== PAGE CONTENT ===== */
+        .page-content {
+            padding: 28px 32px;
+        }
+
+        /* ===== VIEWS ===== */
+        .view { display: none; }
+        .view.active { display: block; }
+
+        /* ===== STAT CARDS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            border-radius: 16px 16px 0 0;
+        }
+        .stat-card:nth-child(1)::after { background: linear-gradient(90deg, var(--primary), #60a5fa); }
+        .stat-card:nth-child(2)::after { background: linear-gradient(90deg, var(--success), #34d399); }
+        .stat-card:nth-child(3)::after { background: linear-gradient(90deg, var(--warning), #fbbf24); }
+        .stat-card:nth-child(4)::after { background: linear-gradient(90deg, var(--info), #818cf8); }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+
+        .stat-info h3 {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .stat-info .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1;
+        }
+        .stat-info .stat-sub {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 8px;
+        }
+        .stat-info .stat-sub span {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .stat-icon.blue { background: rgba(74, 179, 244, 0.1); color: var(--primary); }
+        .stat-icon.green { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .stat-icon.orange { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        .stat-icon.purple { background: rgba(99, 102, 241, 0.1); color: var(--info); }
+
+        /* ===== CONTENT GRID ===== */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 24px;
+        }
+
+        /* ===== TABLE CARD ===== */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .card-header h2 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .card-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 8px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-mid);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+        .filter-select {
+            padding: 8px 32px 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-mid);
+            outline: none;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+        }
+        .filter-select:focus { border-color: var(--primary); }
+
+        /* Table */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        thead th {
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-light);
+            background: #fafbfd;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        tbody td {
+            padding: 16px 20px;
+            font-size: 0.85rem;
+            color: var(--text-mid);
+            border-bottom: 1px solid #f1f5f9;
+            white-space: nowrap;
+        }
+        tbody tr {
+            transition: background 0.2s;
+        }
+        tbody tr:hover { background: #fafbfd; }
+        tbody tr:last-child td { border-bottom: none; }
+
+        .client-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .client-email {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        /* Status badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .status-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+        .status-nouveau { background: rgba(74, 179, 244, 0.1); color: var(--primary); }
+        .status-nouveau::before { background: var(--primary); }
+        .status-contacte { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        .status-contacte::before { background: var(--warning); }
+        .status-confirme { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .status-confirme::before { background: var(--success); }
+        .status-annule { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        .status-annule::before { background: var(--danger); }
+
+        /* Status dropdown */
+        .status-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .status-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            z-index: 200;
+            min-width: 160px;
+            padding: 6px;
+            margin-top: 4px;
+        }
+        .status-menu.show { display: block; }
+        .status-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-mid);
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .status-menu-item:hover { background: var(--bg); }
+        .status-menu-item .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* Action buttons */
+        .action-btn {
+            background: none;
+            border: none;
+            padding: 6px;
+            border-radius: 6px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: all 0.2s;
+        }
+        .action-btn:hover { background: var(--bg); color: var(--danger); }
+
+        /* ===== SIDEBAR CARD (Formations breakdown) ===== */
+        .formations-list {
+            padding: 20px 24px;
+        }
+        .formation-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .formation-item:last-child { border-bottom: none; }
+        .formation-name {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-mid);
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .formation-count {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            background: var(--bg);
+            padding: 4px 10px;
+            border-radius: 6px;
+            min-width: 32px;
+            text-align: center;
+        }
+
+        /* ===== RECENT ACTIVITY ===== */
+        .recent-list {
+            padding: 16px 24px;
+        }
+        .recent-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .recent-item:last-child { border-bottom: none; }
+        .recent-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.75rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .recent-info { flex: 1; min-width: 0; }
+        .recent-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .recent-formation {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .recent-time {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            white-space: nowrap;
+        }
+
+        /* ===== TABLE EMPTY ===== */
+        .table-empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+        .table-empty svg { margin-bottom: 16px; opacity: 0.4; }
+        .table-empty h3 { font-size: 1rem; font-weight: 600; color: var(--text-mid); margin-bottom: 4px; }
+        .table-empty p { font-size: 0.85rem; }
+
+        /* ===== TOAST ===== */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+        }
+        .toast {
+            padding: 14px 20px;
+            background: var(--text-dark);
+            color: #fff;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            animation: toastIn 0.3s ease;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .toast.success { background: var(--success); }
+        .toast.error { background: var(--danger); }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== OVERLAY (mobile sidebar) ===== */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 90;
+        }
+        .sidebar-overlay.show { display: block; }
+
+        /* ===== DELETE CONFIRM ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 500;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal-box {
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-box h3 { font-size: 1.1rem; margin-bottom: 8px; }
+        .modal-box p { font-size: 0.9rem; color: var(--text-mid); margin-bottom: 24px; }
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        .modal-btn {
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        .modal-btn.cancel { background: var(--bg); color: var(--text-mid); }
+        .modal-btn.cancel:hover { background: var(--border); }
+        .modal-btn.danger { background: var(--danger); color: #fff; }
+        .modal-btn.danger:hover { background: #dc2626; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .content-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; }
+            .mobile-menu-btn { display: block; }
+            .header { padding: 0 16px; }
+            .header-search input { width: 180px; }
+            .page-content { padding: 20px 16px; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .header-search { display: none; }
+            .avatar-info { display: none; }
+        }
+
+        /* ===== STATS VIEW ===== */
+        .stats-period-selector {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .period-btn {
+            padding: 8px 18px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-mid);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .period-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .period-btn.active { 
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff; 
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(74, 179, 244, 0.3);
+        }
+
+        .stats-section-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            margin-top: 32px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .stats-section-title:first-of-type { margin-top: 0; }
+        .stats-section-title svg { color: var(--primary); opacity: 0.7; }
+
+        .stats-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .stats-kpi-mini {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .kpi-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px 22px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+        .kpi-card .kpi-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .kpi-card .kpi-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-light);
+            margin-bottom: 6px;
+        }
+        .kpi-card .kpi-value {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1;
+        }
+        .kpi-card .kpi-change {
+            font-size: 0.72rem;
+            font-weight: 600;
+            margin-top: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+        .kpi-change.up { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .kpi-change.down { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        .kpi-change.neutral { background: rgba(99, 102, 241, 0.1); color: var(--info); }
+        .kpi-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+        .kpi-card:nth-child(1)::after { background: linear-gradient(90deg, #4AB3F4, #60a5fa); }
+        .kpi-card:nth-child(2)::after { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+        .kpi-card:nth-child(3)::after { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+        .kpi-card:nth-child(4)::after { background: linear-gradient(90deg, #10b981, #34d399); }
+
+        .chart-container {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .chart-canvas-wrap {
+            position: relative;
+            width: 100%;
+            height: 260px;
+        }
+        .chart-container .chart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .chart-container .chart-header h3 {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .chart-grid-3 {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 20px;
+        }
+        .chart-grid-wide {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        /* Progress bars for formation distribution */
+        .progress-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .progress-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .progress-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .progress-item-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-mid);
+            max-width: 200px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .progress-item-value {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .progress-bar-bg {
+            height: 8px;
+            background: var(--bg);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Top Pages table in stats */
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .stats-table th {
+            padding: 10px 14px;
+            text-align: left;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-light);
+            border-bottom: 1px solid var(--border);
+        }
+        .stats-table td {
+            padding: 10px 14px;
+            font-size: 0.82rem;
+            color: var(--text-mid);
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .stats-table tr:last-child td { border-bottom: none; }
+        .stats-table tr:hover td { background: #fafbfd; }
+
+        .stats-table .page-name {
+            font-weight: 500;
+            color: var(--text-dark);
+            max-width: 200px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Percentage circle */
+        .pct-circle-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .pct-circle {
+            position: relative;
+            width: 120px;
+            height: 120px;
+        }
+        .pct-circle svg {
+            transform: rotate(-90deg);
+            width: 120px;
+            height: 120px;
+        }
+        .pct-circle .circle-bg {
+            fill: none;
+            stroke: var(--bg);
+            stroke-width: 10;
+        }
+        .pct-circle .circle-fill {
+            fill: none;
+            stroke-width: 10;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .pct-circle .pct-value {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .pct-circle .pct-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+        .pct-circle .pct-label {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+        .pct-legend {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .pct-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            color: var(--text-mid);
+        }
+        .pct-legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* Stats empty state */
+        .stats-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+        }
+        .stats-empty svg { margin-bottom: 12px; opacity: 0.3; }
+        .stats-empty p { font-size: 0.85rem; }
+
+        @media (max-width: 1200px) {
+            .stats-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-kpi-mini { grid-template-columns: repeat(2, 1fr); }
+            .chart-grid, .chart-grid-wide { grid-template-columns: 1fr; }
+            .chart-grid-3 { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .stats-kpi-grid { grid-template-columns: 1fr; }
+            .stats-kpi-mini { grid-template-columns: 1fr; }
+            .chart-grid-3 { grid-template-columns: 1fr; }
+        }
+
+        /* ===== MESSAGES VIEW ===== */
+        .msg-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .msg-detail-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 500;
+            justify-content: flex-end;
+        }
+        .msg-detail-overlay.show { display: flex; }
+
+        .msg-detail-panel {
+            width: 520px;
+            max-width: 95vw;
+            background: #fff;
+            height: 100vh;
+            overflow-y: auto;
+            animation: slideInRight 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .msg-panel-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .msg-panel-header h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        .msg-panel-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            color: var(--text-mid);
+            transition: all 0.2s;
+        }
+        .msg-panel-close:hover { background: var(--bg); color: var(--danger); }
+
+        .msg-panel-body {
+            padding: 24px;
+            flex: 1;
+        }
+
+        .msg-sender-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        .msg-sender-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        .msg-sender-details h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .msg-sender-details p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .msg-field {
+            margin-bottom: 20px;
+        }
+        .msg-field-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-light);
+            margin-bottom: 6px;
+        }
+        .msg-field-value {
+            font-size: 0.9rem;
+            color: var(--text-mid);
+            line-height: 1.7;
+        }
+
+        .msg-message-content {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .msg-reply-section {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+        .msg-reply-section h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .msg-existing-reply {
+            background: rgba(16, 185, 129, 0.06);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        .msg-existing-reply .reply-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--success);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .msg-existing-reply .reply-text {
+            font-size: 0.85rem;
+            color: var(--text-mid);
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+        .msg-existing-reply .reply-date {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 8px;
+        }
+
+        .msg-reply-textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            resize: vertical;
+            min-height: 100px;
+            outline: none;
+            transition: all 0.3s;
+            color: var(--text-dark);
+        }
+        .msg-reply-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 179, 244, 0.1);
+        }
+        .msg-reply-textarea::placeholder { color: var(--text-light); }
+
+        .msg-reply-btn {
+            margin-top: 12px;
+            padding: 10px 24px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .msg-reply-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .msg-badge {
+            background: var(--danger);
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 10px;
+            margin-left: auto;
+        }
+
+        .msg-view-btn {
+            background: none;
+            border: none;
+            padding: 6px;
+            border-radius: 6px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: all 0.2s;
+        }
+        .msg-view-btn:hover { background: var(--bg); color: var(--primary); }
+
+        /* Status badges for messages */
+        .status-lu { background: rgba(99, 102, 241, 0.1); color: var(--info); }
+        .status-lu::before { background: var(--info); }
+        .status-repondu { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .status-repondu::before { background: var(--success); }
+
+        @media (max-width: 1200px) {
+            .msg-stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .msg-stats-grid { grid-template-columns: 1fr; }
+            .msg-detail-panel { width: 100vw; }
+        }
+    </style>
+</head>
+<body>
+    <!-- SIDEBAR OVERLAY (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- DELETE CONFIRM MODAL -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal-box">
+            <h3>Supprimer l'inscription ?</h3>
+            <p>Cette action est irrÃ©versible. Voulez-vous vraiment supprimer cette inscription ?</p>
+            <div class="modal-actions">
+                <button class="modal-btn cancel" onclick="closeDeleteModal()">Annuler</button>
+                <button class="modal-btn danger" id="confirmDeleteBtn">Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <img src="../image/logo.png" alt="HBA">
+            <span>HBA Admin</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-title">Menu Principal</div>
+            <a class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                Dashboard
+            </a>
+            <a class="nav-item" data-view="inscriptions" onclick="switchView('inscriptions')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Inscriptions
+            </a>
+            <a class="nav-item" data-view="messages" onclick="switchView('messages')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Messages
+                <span class="msg-badge" id="msgBadge" style="display:none;">0</span>
+            </a>
+            <a class="nav-item" data-view="stats" onclick="switchView('stats')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                Statistiques
+            </a>
+
+            <div class="nav-section-title">SystÃ¨me</div>
+            <a class="nav-item" href="../index.html">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Voir le site
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a class="nav-item" onclick="logout()" style="color: var(--danger);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                DÃ©connexion
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleSidebar()">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <div class="header-title">
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p id="pageSubtitle">Vue d'ensemble des inscriptions</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" placeholder="Rechercher un client..." id="globalSearch" oninput="handleSearch()">
+                </div>
+                <div class="header-avatar">
+                    <div class="avatar-circle" id="avatarInitials">AD</div>
+                    <div class="avatar-info">
+                        <div class="name" id="adminName">Admin</div>
+                        <div class="role">Administrateur</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <div class="page-content">
+
+            <!-- ===== DASHBOARD VIEW ===== -->
+            <div class="view active" id="view-dashboard">
+                <!-- Stats cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Total Inscriptions</h3>
+                            <div class="stat-number" id="statTotal">0</div>
+                            <div class="stat-sub"><span id="statWeek">0</span> cette semaine</div>
+                        </div>
+                        <div class="stat-icon blue">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Aujourd'hui</h3>
+                            <div class="stat-number" id="statToday">0</div>
+                            <div class="stat-sub">Nouvelles inscriptions</div>
+                        </div>
+                        <div class="stat-icon green">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>En Attente</h3>
+                            <div class="stat-number" id="statNouveau">0</div>
+                            <div class="stat-sub">Ã€ contacter</div>
+                        </div>
+                        <div class="stat-icon orange">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>ConfirmÃ©s</h3>
+                            <div class="stat-number" id="statConfirme">0</div>
+                            <div class="stat-sub">Inscriptions validÃ©es</div>
+                        </div>
+                        <div class="stat-icon purple">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content grid -->
+                <div class="content-grid">
+                    <!-- Recent inscriptions table -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Inscriptions rÃ©centes</h2>
+                            <button class="filter-btn" onclick="switchView('inscriptions')">Voir tout â†’</button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Client</th>
+                                        <th>Formation</th>
+                                        <th>Date</th>
+                                        <th>Statut</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentTableBody">
+                                    <tr><td colspan="4" class="table-empty">
+                                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                                        <h3>Aucune inscription</h3>
+                                        <p>Les inscriptions apparaÃ®tront ici</p>
+                                    </td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar cards -->
+                    <div>
+                        <!-- Formations breakdown -->
+                        <div class="card" style="margin-bottom: 20px;">
+                            <div class="card-header">
+                                <h2>Formations</h2>
+                            </div>
+                            <div class="formations-list" id="formationsList">
+                                <div style="text-align: center; padding: 20px; color: var(--text-light); font-size: 0.85rem;">Aucune donnÃ©e</div>
+                            </div>
+                        </div>
+
+                        <!-- Recent activity -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>ActivitÃ© rÃ©cente</h2>
+                            </div>
+                            <div class="recent-list" id="recentList">
+                                <div style="text-align: center; padding: 20px; color: var(--text-light); font-size: 0.85rem;">Aucune activitÃ©</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== INSCRIPTIONS VIEW ===== -->
+            <div class="view" id="view-inscriptions">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Toutes les inscriptions</h2>
+                        <div class="card-header-actions">
+                            <select class="filter-select" id="filterFormation" onchange="loadInscriptions()">
+                                <option value="">Toutes les formations</option>
+                                <option value="developpement-web">DÃ©veloppement Web</option>
+                                <option value="cloud-computing">Cloud Computing</option>
+                                <option value="data-analytics">Data Analytics</option>
+                                <option value="ia-machine-learning">IA & Machine Learning</option>
+                                <option value="marketing-digital">Marketing Digital</option>
+                                <option value="ui-ux-design">UI/UX Design</option>
+                                <option value="python-debutants">Python DÃ©butants</option>
+                                <option value="frontend-development">Front-End Development</option>
+                                <option value="gestion-projet">Gestion de Projet</option>
+                            </select>
+                            <select class="filter-select" id="filterStatut" onchange="loadInscriptions()">
+                                <option value="">Tous les statuts</option>
+                                <option value="Nouveau">Nouveau</option>
+                                <option value="ContactÃ©">ContactÃ©</option>
+                                <option value="ConfirmÃ©">ConfirmÃ©</option>
+                                <option value="AnnulÃ©">AnnulÃ©</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Client</th>
+                                    <th>TÃ©lÃ©phone</th>
+                                    <th>Formation</th>
+                                    <th>Mode</th>
+                                    <th>Date</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inscriptionsTableBody">
+                                <tr><td colspan="7" class="table-empty">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                                    <h3>Aucune inscription trouvÃ©e</h3>
+                                    <p>Les inscriptions des clients apparaÃ®tront ici</p>
+                                </td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== MESSAGES VIEW ===== -->
+            <div class="view" id="view-messages">
+                <!-- Messages stats -->
+                <div class="msg-stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Total Messages</h3>
+                            <div class="stat-number" id="msgStatTotal">0</div>
+                            <div class="stat-sub"><span id="msgStatToday">0</span> aujourd'hui</div>
+                        </div>
+                        <div class="stat-icon blue">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Nouveaux</h3>
+                            <div class="stat-number" id="msgStatNouveau">0</div>
+                            <div class="stat-sub">Non lus</div>
+                        </div>
+                        <div class="stat-icon orange">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Lus</h3>
+                            <div class="stat-number" id="msgStatLu">0</div>
+                            <div class="stat-sub">En attente de rÃ©ponse</div>
+                        </div>
+                        <div class="stat-icon purple">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>RÃ©pondus</h3>
+                            <div class="stat-number" id="msgStatRepondu">0</div>
+                            <div class="stat-sub">Messages traitÃ©s</div>
+                        </div>
+                        <div class="stat-icon green">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Messages reÃ§us</h2>
+                        <div class="card-header-actions">
+                            <select class="filter-select" id="filterMsgStatut" onchange="loadMessages()">
+                                <option value="">Tous les statuts</option>
+                                <option value="Nouveau">Nouveau</option>
+                                <option value="Lu">Lu</option>
+                                <option value="RÃ©pondu">RÃ©pondu</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Patient/Visiteur</th>
+                                    <th>TÃ©lÃ©phone</th>
+                                    <th>Sujet</th>
+                                    <th>Date</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="messagesTableBody">
+                                <!-- Messages injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== STATISTIQUES VIEW ===== -->
+            <div class="view" id="view-stats">
+
+                <!-- Period Selector -->
+                <div class="stats-period-selector">
+                    <button class="period-btn" data-days="7" onclick="changePeriod(7)">7 jours</button>
+                    <button class="period-btn active" data-days="30" onclick="changePeriod(30)">30 jours</button>
+                    <button class="period-btn" data-days="90" onclick="changePeriod(90)">90 jours</button>
+                    <button class="period-btn" data-days="365" onclick="changePeriod(365)">1 an</button>
+                </div>
+
+                <!-- ===== SECTION 1: TRAFFIC ===== -->
+                <div class="stats-section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    Trafic Web
+                </div>
+
+                <!-- Traffic KPIs -->
+                <div class="stats-kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(74,179,244,0.1);color:var(--primary);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                        </div>
+                        <div class="kpi-label">Visiteurs uniques</div>
+                        <div class="kpi-value" id="kpiVisitors">0</div>
+                        <div class="kpi-change neutral" id="kpiSessionsInfo">0 sessions</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(139,92,246,0.1);color:#8b5cf6;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </div>
+                        <div class="kpi-label">Pages vues</div>
+                        <div class="kpi-value" id="kpiPageviews">0</div>
+                        <div class="kpi-change neutral" id="kpiAvgViews">0 pages/visite</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(245,158,11,0.1);color:var(--warning);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <div class="kpi-label">DurÃ©e moyenne</div>
+                        <div class="kpi-value" id="kpiDuration">0s</div>
+                        <div class="kpi-change neutral">Par session</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(16,185,129,0.1);color:var(--success);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                        </div>
+                        <div class="kpi-label">Taux de rebond</div>
+                        <div class="kpi-value" id="kpiBounceRate">0%</div>
+                        <div class="kpi-change neutral" id="kpiBounceInfo">Bounce rate</div>
+                    </div>
+                </div>
+
+                <!-- Traffic Chart + Region Chart -->
+                <div class="chart-grid-wide">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>ðŸ“ˆ Ã‰volution du trafic</h3>
+                        </div>
+                        <div class="chart-canvas-wrap"><canvas id="trafficChart"></canvas></div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>ðŸŒ RÃ©partition par RÃ©gion</h3>
+                        </div>
+                        <div class="chart-canvas-wrap"><canvas id="regionChart"></canvas></div>
+                    </div>
+                </div>
+
+                <!-- Top Pages -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>ðŸ“„ Pages les plus visitÃ©es</h3>
+                    </div>
+                    <table class="stats-table" id="topPagesTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Page</th>
+                                <th>Vues</th>
+                                <th>Visiteurs uniques</th>
+                            </tr>
+                        </thead>
+                        <tbody id="topPagesBody">
+                            <tr><td colspan="4" class="stats-empty"><p>Aucune donnÃ©e</p></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- ===== SECTION 2: INSCRIPTIONS ===== -->
+                <div class="stats-section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                    Inscriptions
+                </div>
+
+                <div class="stats-kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(74,179,244,0.1);color:var(--primary);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div class="kpi-label">Total inscriptions</div>
+                        <div class="kpi-value" id="kpiTotalInscriptions">0</div>
+                        <div class="kpi-change up" id="kpiInscWeek">+0 cette semaine</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(16,185,129,0.1);color:var(--success);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                        <div class="kpi-label">Taux de conversion</div>
+                        <div class="kpi-value" id="kpiConversion">0%</div>
+                        <div class="kpi-change up">ConfirmÃ©s / Total</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(245,158,11,0.1);color:var(--warning);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                        </div>
+                        <div class="kpi-label">Ce mois-ci</div>
+                        <div class="kpi-value" id="kpiInscMonth">0</div>
+                        <div class="kpi-change neutral">Nouvelles inscrip.</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(99,102,241,0.1);color:var(--info);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                        </div>
+                        <div class="kpi-label">Clients inscrits</div>
+                        <div class="kpi-value" id="kpiClients">0</div>
+                        <div class="kpi-change neutral">Comptes crÃ©Ã©s</div>
+                    </div>
+                </div>
+
+                <!-- Inscriptions Charts Row -->
+                <div class="chart-grid-3">
+                    <!-- Inscription Trend chart -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>ðŸ“Š Tendance des inscriptions</h3>
+                        </div>
+                        <div class="chart-canvas-wrap"><canvas id="inscriptionTrendChart"></canvas></div>
+                    </div>
+
+                    <!-- Formation Distribution -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>ðŸŽ“ Par formation</h3>
+                        </div>
+                        <div id="formationDistList" class="progress-list">
+                            <div class="stats-empty"><p>Aucune donnÃ©e</p></div>
+                        </div>
+                    </div>
+
+                    <!-- Status Breakdown -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>ðŸ“‹ Statuts</h3>
+                        </div>
+                        <div id="statusBreakdownWrap" class="pct-circle-wrap">
+                            <div class="chart-canvas-wrap" style="height:220px;"><canvas id="statusChart"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mode distribution & City distribution -->
+                <div class="chart-grid">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>ðŸ–¥ï¸ Mode de formation</h3>
+                        </div>
+                        <div class="chart-canvas-wrap" style="height:220px;"><canvas id="modeChart"></canvas></div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>ðŸ™ï¸ RÃ©partition par ville</h3>
+                        </div>
+                        <div class="chart-canvas-wrap" style="height:220px;"><canvas id="cityChart"></canvas></div>
+                    </div>
+                </div>
+
+                <!-- ===== SECTION 3: MESSAGES ===== -->
+                <div class="stats-section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    Messages
+                </div>
+
+                <div class="stats-kpi-mini">
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(74,179,244,0.1);color:var(--primary);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </div>
+                        <div class="kpi-label">Total messages</div>
+                        <div class="kpi-value" id="kpiTotalMsg">0</div>
+                        <div class="kpi-change neutral" id="kpiMsgNouveau">0 non lus</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(16,185,129,0.1);color:var(--success);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                        <div class="kpi-label">Taux de rÃ©ponse</div>
+                        <div class="kpi-value" id="kpiResponseRate">0%</div>
+                        <div class="kpi-change up" id="kpiMsgRepondu">0 rÃ©pondus</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background:rgba(245,158,11,0.1);color:var(--warning);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        </div>
+                        <div class="kpi-label">En attente</div>
+                        <div class="kpi-value" id="kpiMsgPending">0</div>
+                        <div class="kpi-change down">Non rÃ©pondus</div>
+                    </div>
+                </div>
+
+                <div class="chart-grid-wide">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>ðŸ’¬ Tendance des messages</h3>
+                        </div>
+                        <div class="chart-canvas-wrap" style="height:220px;"><canvas id="messageTrendChart"></canvas></div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>âš¡ Taux de rÃ©ponse</h3>
+                        </div>
+                        <div class="pct-circle-wrap" id="responseRateCircle">
+                            <!-- Filled dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MESSAGE DETAIL PANEL -->
+    <div class="msg-detail-overlay" id="msgDetailOverlay">
+        <div class="msg-detail-panel">
+            <div class="msg-panel-header">
+                <h2>DÃ©tail du message</h2>
+                <button class="msg-panel-close" onclick="closeMsgPanel()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="msg-panel-body" id="msgPanelBody">
+                <!-- Filled dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== AUTH CHECK ==========
+        (async () => {
+            try {
+                const res = await fetch('/api/admin/me', { credentials: 'include' });
+                if (!res.ok) { window.location.href = 'login.html'; return; }
+                const data = await res.json();
+                if (!data.authenticated) { window.location.href = 'login.html'; return; }
+                document.getElementById('adminName').textContent = data.admin.nom;
+                document.getElementById('avatarInitials').textContent = data.admin.nom.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+                loadDashboard();
+            } catch (e) {
+                window.location.href = 'login.html';
+            }
+        })();
+
+        // ========== VIEW SWITCH ==========
+        function switchView(view) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById('view-' + view).classList.add('active');
+
+            document.querySelectorAll('.nav-item[data-view]').forEach(n => n.classList.remove('active'));
+            const navItem = document.querySelector('.nav-item[data-view="' + view + '"]');
+            if (navItem) navItem.classList.add('active');
+
+            if (view === 'dashboard') {
+                document.getElementById('pageTitle').textContent = 'Dashboard';
+                document.getElementById('pageSubtitle').textContent = "Vue d'ensemble des inscriptions";
+                loadDashboard();
+            } else if (view === 'inscriptions') {
+                document.getElementById('pageTitle').textContent = 'Inscriptions';
+                document.getElementById('pageSubtitle').textContent = 'GÃ©rer les demandes d\'inscription';
+                loadInscriptions();
+            } else if (view === 'messages') {
+                document.getElementById('pageTitle').textContent = 'Messages';
+                document.getElementById('pageSubtitle').textContent = 'GÃ©rer les messages des visiteurs';
+                loadMessages();
+                loadMessageStats();
+            } else if (view === 'stats') {
+                document.getElementById('pageTitle').textContent = 'Statistiques';
+                document.getElementById('pageSubtitle').textContent = 'Analyse du trafic web';
+                loadAnalytics();
+            }
+
+            // Close mobile sidebar
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('sidebarOverlay').classList.remove('show');
+        }
+
+        // ========== SIDEBAR TOGGLE ==========
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('sidebarOverlay').classList.toggle('show');
+        }
+        document.getElementById('sidebarOverlay').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('sidebarOverlay').classList.remove('show');
+        });
+
+        // ========== LOAD DASHBOARD ==========
+        async function loadDashboard() {
+            try {
+                const res = await fetch('/api/admin/stats', { credentials: 'include' });
+                if (!res.ok) return;
+                const stats = await res.json();
+
+                // Animate counter
+                animateNumber('statTotal', stats.total);
+                animateNumber('statToday', stats.today);
+                animateNumber('statNouveau', stats.nouveau);
+                animateNumber('statConfirme', stats.confirme);
+                document.getElementById('statWeek').textContent = stats.thisWeek;
+
+                // Formations list
+                const formList = document.getElementById('formationsList');
+                if (stats.byFormation.length > 0) {
+                    formList.innerHTML = stats.byFormation.map(f => `
+                        <div class="formation-item">
+                            <span class="formation-name">${f.label}</span>
+                            <span class="formation-count">${f.count}</span>
+                        </div>
+                    `).join('');
+                } else {
+                    formList.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-light);font-size:0.85rem;">Aucune donnÃ©e</div>';
+                }
+
+                // Recent table
+                const recentBody = document.getElementById('recentTableBody');
+                if (stats.recent.length > 0) {
+                    recentBody.innerHTML = stats.recent.map(i => `
+                        <tr>
+                            <td>
+                                <div class="client-name">${i.prenom} ${i.nom}</div>
+                                <div class="client-email">${i.email}</div>
+                            </td>
+                            <td>${i.formation_label}</td>
+                            <td>${formatDate(i.date_inscription)}</td>
+                            <td>${statusBadge(i.statut)}</td>
+                        </tr>
+                    `).join('');
+                }
+
+                // Recent activity list
+                const recentList = document.getElementById('recentList');
+                if (stats.recent.length > 0) {
+                    const colors = ['#4AB3F4', '#10b981', '#f59e0b', '#6366f1', '#ef4444'];
+                    recentList.innerHTML = stats.recent.map((i, idx) => `
+                        <div class="recent-item">
+                            <div class="recent-avatar" style="background:${colors[idx % colors.length]}">
+                                ${i.prenom[0]}${i.nom[0]}
+                            </div>
+                            <div class="recent-info">
+                                <div class="recent-name">${i.prenom} ${i.nom}</div>
+                                <div class="recent-formation">${i.formation_label}</div>
+                            </div>
+                            <div class="recent-time">${formatTimeAgo(i.date_inscription)}</div>
+                        </div>
+                    `).join('');
+                }
+            } catch (e) {
+                console.error('Dashboard error:', e);
+            }
+        }
+
+        // ========== LOAD MESSAGES ==========
+        async function loadMessages() {
+            try {
+                const search = document.getElementById('globalSearch').value;
+                const statut = document.getElementById('filterMsgStatut').value;
+
+                const params = new URLSearchParams();
+                if (search) params.set('search', search);
+                if (statut) params.set('statut', statut);
+
+                const res = await fetch('/api/messages?' + params.toString(), { credentials: 'include' });
+                if (!res.ok) return;
+                const messages = await res.json();
+
+                const tbody = document.getElementById('messagesTableBody');
+
+                if (messages.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" class="table-empty">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <h3>Aucun message trouvÃ©</h3>
+                        <p>Essayez de modifier vos filtres</p>
+                    </td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = messages.map(m => `
+                    <tr style="${m.statut === 'Nouveau' ? 'background: rgba(74, 179, 244, 0.03);' : ''}">
+                        <td>
+                            <div class="client-name">${m.nom}</div>
+                            <div class="client-email">${m.email}</div>
+                        </td>
+                        <td>${m.telephone || 'â€”'}</td>
+                        <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${m.sujet}</td>
+                        <td>${formatDate(m.date_envoi)}</td>
+                        <td>${msgStatusBadge(m.statut)}</td>
+                        <td>
+                            <div style="display:flex;gap:4px;">
+                                <button class="msg-view-btn" title="Voir / RÃ©pondre" onclick='openMsgPanel(${JSON.stringify(m).replace(/'/g, "&apos;")})'>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                </button>
+                                <button class="action-btn" title="Supprimer" onclick="confirmDeleteMsg(${m.id})">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (e) {
+                console.error('Load messages error:', e);
+            }
+        }
+
+        async function loadMessageStats() {
+            try {
+                const res = await fetch('/api/messages/stats', { credentials: 'include' });
+                if (!res.ok) return;
+                const stats = await res.json();
+                animateNumber('msgStatTotal', stats.total);
+                animateNumber('msgStatNouveau', stats.nouveau);
+                animateNumber('msgStatLu', stats.lu);
+                animateNumber('msgStatRepondu', stats.repondu);
+                document.getElementById('msgStatToday').textContent = stats.today;
+
+                // Update sidebar badge
+                const badge = document.getElementById('msgBadge');
+                if (stats.nouveau > 0) {
+                    badge.textContent = stats.nouveau;
+                    badge.style.display = 'inline';
+                } else {
+                    badge.style.display = 'none';
+                }
+            } catch (e) {
+                console.error('Message stats error:', e);
+            }
+        }
+
+        function msgStatusBadge(statut) {
+            const map = { 'Nouveau': 'status-nouveau', 'Lu': 'status-lu', 'RÃ©pondu': 'status-repondu' };
+            return `<span class="status-badge ${map[statut] || 'status-nouveau'}">${statut}</span>`;
+        }
+
+        function openMsgPanel(msg) {
+            // Mark as Lu if Nouveau
+            if (msg.statut === 'Nouveau') {
+                fetch(`/api/messages/${msg.id}/status`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ statut: 'Lu' })
+                }).then(() => {
+                    loadMessages();
+                    loadMessageStats();
+                });
+            }
+
+            const body = document.getElementById('msgPanelBody');
+            const initials = msg.nom.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+            const replySection = msg.reponse ? `
+                <div class="msg-existing-reply">
+                    <div class="reply-label">âœ“ Votre rÃ©ponse</div>
+                    <div class="reply-text">${msg.reponse}</div>
+                    <div class="reply-date">${msg.date_reponse ? formatDate(msg.date_reponse) : ''}</div>
+                </div>
+                <textarea class="msg-reply-textarea" id="replyText-${msg.id}" placeholder="Modifier ou ajouter une rÃ©ponse...">${msg.reponse}</textarea>
+            ` : `
+                <textarea class="msg-reply-textarea" id="replyText-${msg.id}" placeholder="Ã‰crivez votre rÃ©ponse ici..."></textarea>
+            `;
+
+            body.innerHTML = `
+                <div class="msg-sender-info">
+                    <div class="msg-sender-avatar">${initials}</div>
+                    <div class="msg-sender-details">
+                        <h3>${msg.nom}</h3>
+                        <p>${msg.email}${msg.telephone ? ' â€¢ ' + msg.telephone : ''}</p>
+                    </div>
+                </div>
+                <div class="msg-field">
+                    <div class="msg-field-label">Sujet</div>
+                    <div class="msg-field-value" style="font-weight:600;color:var(--text-dark);">${msg.sujet}</div>
+                </div>
+                <div class="msg-field">
+                    <div class="msg-field-label">Message</div>
+                    <div class="msg-message-content">${msg.message}</div>
+                </div>
+                <div class="msg-field">
+                    <div class="msg-field-label">Date d'envoi</div>
+                    <div class="msg-field-value">${formatDate(msg.date_envoi)}</div>
+                </div>
+                <div class="msg-reply-section">
+                    <h4>ðŸ’¬ RÃ©pondre</h4>
+                    ${replySection}
+                    <button class="msg-reply-btn" onclick="sendReply(${msg.id})">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        Envoyer la rÃ©ponse
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('msgDetailOverlay').classList.add('show');
+        }
+
+        function closeMsgPanel() {
+            document.getElementById('msgDetailOverlay').classList.remove('show');
+        }
+
+        document.getElementById('msgDetailOverlay').addEventListener('click', (e) => {
+            if (e.target.id === 'msgDetailOverlay') closeMsgPanel();
+        });
+
+        async function sendReply(id) {
+            const textarea = document.getElementById('replyText-' + id);
+            const reponse = textarea.value.trim();
+            if (!reponse) { showToast('Veuillez Ã©crire une rÃ©ponse.', 'error'); return; }
+
+            try {
+                const res = await fetch(`/api/messages/${id}/reply`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ reponse })
+                });
+                if (res.ok) {
+                    showToast('RÃ©ponse envoyÃ©e avec succÃ¨s', 'success');
+                    closeMsgPanel();
+                    loadMessages();
+                    loadMessageStats();
+                } else {
+                    const err = await res.json();
+                    showToast(err.error || 'Erreur', 'error');
+                }
+            } catch (e) {
+                showToast('Erreur de connexion', 'error');
+            }
+        }
+
+        // Delete message
+        let deleteMsgId = null;
+        function confirmDeleteMsg(id) {
+            deleteMsgId = id;
+            document.getElementById('deleteModal').querySelector('h3').textContent = 'Supprimer le message ?';
+            document.getElementById('deleteModal').querySelector('p').textContent = 'Cette action est irrÃ©versible. Voulez-vous vraiment supprimer ce message ?';
+            document.getElementById('deleteModal').classList.add('show');
+        }
+
+        // ========== LOAD INSCRIPTIONS ==========
+        async function loadInscriptions() {
+            try {
+                const search = document.getElementById('globalSearch').value;
+                const formation = document.getElementById('filterFormation').value;
+                const statut = document.getElementById('filterStatut').value;
+
+                const params = new URLSearchParams();
+                if (search) params.set('search', search);
+                if (formation) params.set('formation', formation);
+                if (statut) params.set('statut', statut);
+
+                const res = await fetch('/api/inscriptions?' + params.toString(), { credentials: 'include' });
+                if (!res.ok) return;
+                const inscriptions = await res.json();
+
+                const tbody = document.getElementById('inscriptionsTableBody');
+
+                if (inscriptions.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="7" class="table-empty">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                        <h3>Aucune inscription trouvÃ©e</h3>
+                        <p>Essayez de modifier vos filtres</p>
+                    </td></tr>`;
+                    return;
+                }
+
+                const modeLabels = { presentiel: 'PrÃ©sentiel', distance: 'Ã€ distance', hybride: 'Hybride' };
+
+                tbody.innerHTML = inscriptions.map(i => `
+                    <tr>
+                        <td>
+                            <div class="client-name">${i.prenom} ${i.nom}</div>
+                            <div class="client-email">${i.email}</div>
+                        </td>
+                        <td>${i.telephone}</td>
+                        <td>${i.formation_label}</td>
+                        <td>${modeLabels[i.mode] || i.mode}</td>
+                        <td>${formatDate(i.date_inscription)}</td>
+                        <td>
+                            <div class="status-dropdown">
+                                <div class="${statusBadgeClass(i.statut)}" onclick="toggleStatusMenu(event, ${i.id})">${i.statut}</div>
+                                <div class="status-menu" id="statusMenu-${i.id}">
+                                    <div class="status-menu-item" onclick="updateStatus(${i.id}, 'Nouveau')"><span class="dot" style="background:var(--primary)"></span> Nouveau</div>
+                                    <div class="status-menu-item" onclick="updateStatus(${i.id}, 'ContactÃ©')"><span class="dot" style="background:var(--warning)"></span> ContactÃ©</div>
+                                    <div class="status-menu-item" onclick="updateStatus(${i.id}, 'ConfirmÃ©')"><span class="dot" style="background:var(--success)"></span> ConfirmÃ©</div>
+                                    <div class="status-menu-item" onclick="updateStatus(${i.id}, 'AnnulÃ©')"><span class="dot" style="background:var(--danger)"></span> AnnulÃ©</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <button class="action-btn" title="Supprimer" onclick="confirmDelete(${i.id})">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (e) {
+                console.error('Load inscriptions error:', e);
+            }
+        }
+
+        // ========== STATUS ==========
+        function statusBadge(statut) {
+            return `<span class="${statusBadgeClass(statut)}">${statut}</span>`;
+        }
+        function statusBadgeClass(statut) {
+            const map = { 'Nouveau': 'status-nouveau', 'ContactÃ©': 'status-contacte', 'ConfirmÃ©': 'status-confirme', 'AnnulÃ©': 'status-annule' };
+            return 'status-badge ' + (map[statut] || 'status-nouveau');
+        }
+
+        function toggleStatusMenu(e, id) {
+            e.stopPropagation();
+            // Close all other menus
+            document.querySelectorAll('.status-menu.show').forEach(m => m.classList.remove('show'));
+            const menu = document.getElementById('statusMenu-' + id);
+            menu.classList.toggle('show');
+        }
+
+        // Close menus on click outside
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.status-menu.show').forEach(m => m.classList.remove('show'));
+        });
+
+        async function updateStatus(id, statut) {
+            try {
+                const res = await fetch(`/api/inscriptions/${id}/status`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ statut })
+                });
+                if (res.ok) {
+                    showToast('Statut mis Ã  jour', 'success');
+                    loadInscriptions();
+                    loadDashboard();
+                }
+            } catch (e) {
+                showToast('Erreur de mise Ã  jour', 'error');
+            }
+        }
+
+        // ========== LOAD ANALYTICS ==========
+        function formatDuration(seconds) {
+            if (!seconds) return '0s';
+            if (seconds < 60) return seconds + 's';
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            return `${m}m ${s}s`;
+        }
+
+        let trafficChartInstance = null;
+        let regionChartInstance = null;
+        let inscriptionTrendChartInstance = null;
+        let statusChartInstance = null;
+        let modeChartInstance = null;
+        let cityChartInstance = null;
+        let messageTrendChartInstance = null;
+        let currentPeriodDays = 30;
+
+        const chartColors = ['#4AB3F4', '#8b5cf6', '#10b981', '#f59e0b', '#ef4444', '#06b6d4', '#ec4899', '#84cc16', '#f97316'];
+        const statusColors = {
+            'Nouveau': '#4AB3F4',
+            'ContactÃ©': '#f59e0b',
+            'ConfirmÃ©': '#10b981',
+            'AnnulÃ©': '#ef4444'
+        };
+        const modeLabelsMap = { presentiel: 'PrÃ©sentiel', distance: 'Ã€ distance', hybride: 'Hybride' };
+
+        const monthNames = ['Jan', 'FÃ©v', 'Mar', 'Avr', 'Mai', 'Jun', 'Jul', 'AoÃ»', 'Sep', 'Oct', 'Nov', 'DÃ©c'];
+
+        function formatMonthLabel(ym) {
+            const [y, m] = ym.split('-');
+            return monthNames[parseInt(m) - 1] + ' ' + y.slice(2);
+        }
+
+        function changePeriod(days) {
+            currentPeriodDays = days;
+            document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`.period-btn[data-days="${days}"]`).classList.add('active');
+            loadAnalytics();
+        }
+
+        function getChartDefaults() {
+            return {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { 
+                        position: 'bottom',
+                        labels: { 
+                            boxWidth: 12, 
+                            padding: 16,
+                            font: { family: 'Inter', size: 11 }
+                        }
+                    }
+                }
+            };
+        }
+
+        async function loadAnalytics() {
+            try {
+                const res = await fetch(`/api/admin/analytics?days=${currentPeriodDays}`, { credentials: 'include' });
+                if (!res.ok) return;
+                const data = await res.json();
+
+                // ===== TRAFFIC KPIs =====
+                animateNumber('kpiVisitors', data.kpis.visitors);
+                animateNumber('kpiPageviews', data.kpis.pageviews);
+                document.getElementById('kpiDuration').textContent = formatDuration(data.kpis.avg_duration);
+                document.getElementById('kpiBounceRate').textContent = data.kpis.bounce_rate + '%';
+                document.getElementById('kpiSessionsInfo').textContent = data.kpis.total_sessions + ' sessions';
+                document.getElementById('kpiAvgViews').textContent = data.kpis.avg_views.toFixed(1) + ' pages/visite';
+
+                // Bounce rate color
+                const bounceEl = document.getElementById('kpiBounceRate').closest('.kpi-card').querySelector('.kpi-change');
+                bounceEl.className = 'kpi-change ' + (data.kpis.bounce_rate > 60 ? 'down' : data.kpis.bounce_rate > 40 ? 'neutral' : 'up');
+
+                // ===== TRAFFIC LINE CHART =====
+                const trafficCtx = document.getElementById('trafficChart').getContext('2d');
+                if (trafficChartInstance) trafficChartInstance.destroy();
+
+                const labels = data.timeSeries.map(d => {
+                    const parts = d.date.split('-');
+                    return parts[2] + '/' + parts[1];
+                });
+                const visitorsData = data.timeSeries.map(d => d.visitors);
+                const pageviewsData = data.timeSeries.map(d => d.pageviews);
+
+                const gradient = trafficCtx.createLinearGradient(0, 0, 0, 260);
+                gradient.addColorStop(0, 'rgba(74, 179, 244, 0.2)');
+                gradient.addColorStop(1, 'rgba(74, 179, 244, 0)');
+
+                trafficChartInstance = new Chart(trafficCtx, {
+                    type: 'line',
+                    data: {
+                        labels: labels.length ? labels : ['Aucune donnÃ©e'],
+                        datasets: [
+                            {
+                                label: 'Visiteurs',
+                                data: visitorsData.length ? visitorsData : [0],
+                                borderColor: '#4AB3F4',
+                                backgroundColor: gradient,
+                                borderWidth: 2.5,
+                                fill: true,
+                                tension: 0.4,
+                                pointBackgroundColor: '#4AB3F4',
+                                pointRadius: visitorsData.length > 30 ? 0 : 3,
+                                pointHoverRadius: 5
+                            },
+                            {
+                                label: 'Pages Vues',
+                                data: pageviewsData.length ? pageviewsData : [0],
+                                borderColor: '#8b5cf6',
+                                backgroundColor: 'transparent',
+                                borderWidth: 2,
+                                borderDash: [5, 5],
+                                tension: 0.4,
+                                pointRadius: 0,
+                                pointHoverRadius: 4
+                            }
+                        ]
+                    },
+                    options: {
+                        ...getChartDefaults(),
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { font: { size: 11 } } },
+                            x: { grid: { display: false }, ticks: { font: { size: 10 }, maxRotation: 45 } }
+                        }
+                    }
+                });
+
+                // ===== REGION DOUGHNUT =====
+                const regionCtx = document.getElementById('regionChart').getContext('2d');
+                if (regionChartInstance) regionChartInstance.destroy();
+
+                const regionLabels = data.regions.map(r => r.region);
+                const regionCounts = data.regions.map(r => r.count);
+
+                regionChartInstance = new Chart(regionCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: regionLabels.length ? regionLabels : ['Aucune donnÃ©e'],
+                        datasets: [{
+                            data: regionCounts.length ? regionCounts : [1],
+                            backgroundColor: regionLabels.length ? chartColors.slice(0, regionLabels.length) : ['#e2e8f0'],
+                            borderWidth: 0,
+                            hoverOffset: 8
+                        }]
+                    },
+                    options: {
+                        ...getChartDefaults(),
+                        cutout: '68%',
+                        plugins: {
+                            ...getChartDefaults().plugins,
+                            tooltip: {
+                                callbacks: {
+                                    label: (ctx) => {
+                                        const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                                        const pct = total > 0 ? ((ctx.parsed / total) * 100).toFixed(1) : 0;
+                                        return ` ${ctx.label}: ${ctx.parsed} (${pct}%)`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+
+                // ===== TOP PAGES =====
+                const tbody = document.getElementById('topPagesBody');
+                if (data.topPages && data.topPages.length > 0) {
+                    tbody.innerHTML = data.topPages.map((p, i) => {
+                        const pageName = p.page === '/' ? 'Accueil' : p.page.replace(/^\//, '').replace(/\.html$/, '').replace(/\//g, ' / ');
+                        return `<tr>
+                            <td style="font-weight:600;color:var(--text-light);">${i + 1}</td>
+                            <td class="page-name" title="${p.page}">${pageName}</td>
+                            <td style="font-weight:600;">${p.views}</td>
+                            <td>${p.unique}</td>
+                        </tr>`;
+                    }).join('');
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="4" class="stats-empty"><p>Aucune donnÃ©e de page</p></td></tr>';
+                }
+
+                // ===== INSCRIPTION KPIs =====
+                const insc = data.inscriptions;
+                animateNumber('kpiTotalInscriptions', insc.total);
+                animateNumber('kpiInscMonth', insc.month);
+                document.getElementById('kpiConversion').textContent = insc.conversionRate + '%';
+                document.getElementById('kpiInscWeek').textContent = '+' + insc.week + ' cette semaine';
+                animateNumber('kpiClients', data.clients.total);
+
+                // ===== INSCRIPTION TREND BAR CHART =====
+                const inscTrendCtx = document.getElementById('inscriptionTrendChart').getContext('2d');
+                if (inscriptionTrendChartInstance) inscriptionTrendChartInstance.destroy();
+
+                const inscGradient = inscTrendCtx.createLinearGradient(0, 0, 0, 240);
+                inscGradient.addColorStop(0, 'rgba(74, 179, 244, 0.8)');
+                inscGradient.addColorStop(1, 'rgba(74, 179, 244, 0.2)');
+
+                inscriptionTrendChartInstance = new Chart(inscTrendCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: insc.trend.length ? insc.trend.map(t => formatMonthLabel(t.month)) : ['Aucune donnÃ©e'],
+                        datasets: [{
+                            label: 'Inscriptions',
+                            data: insc.trend.length ? insc.trend.map(t => t.count) : [0],
+                            backgroundColor: inscGradient,
+                            borderColor: '#4AB3F4',
+                            borderWidth: 1,
+                            borderRadius: 6,
+                            borderSkipped: false,
+                            maxBarThickness: 40
+                        }]
+                    },
+                    options: {
+                        ...getChartDefaults(),
+                        plugins: { ...getChartDefaults().plugins, legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { stepSize: 1, font: { size: 11 } } },
+                            x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+                        }
+                    }
+                });
+
+                // ===== FORMATION DISTRIBUTION (progress bars) =====
+                const formDistEl = document.getElementById('formationDistList');
+                if (insc.byFormation && insc.byFormation.length > 0) {
+                    const maxCount = Math.max(...insc.byFormation.map(f => f.count));
+                    formDistEl.innerHTML = insc.byFormation.map((f, i) => {
+                        const pct = maxCount > 0 ? (f.count / maxCount) * 100 : 0;
+                        const color = chartColors[i % chartColors.length];
+                        return `<div class="progress-item">
+                            <div class="progress-item-header">
+                                <span class="progress-item-label" title="${f.label}">${f.label}</span>
+                                <span class="progress-item-value">${f.count}</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width:${pct}%;background:${color};"></div>
+                            </div>
+                        </div>`;
+                    }).join('');
+                } else {
+                    formDistEl.innerHTML = '<div class="stats-empty"><p>Aucune donnÃ©e</p></div>';
+                }
+
+                // ===== STATUS BREAKDOWN DOUGHNUT =====
+                const statusCtx = document.getElementById('statusChart').getContext('2d');
+                if (statusChartInstance) statusChartInstance.destroy();
+
+                const statusLabels = insc.statusBreakdown.map(s => s.status);
+                const statusData = insc.statusBreakdown.map(s => s.count);
+                const statusBgColors = statusLabels.map(s => statusColors[s] || '#cbd5e1');
+
+                statusChartInstance = new Chart(statusCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: statusLabels.length ? statusLabels : ['Aucun'],
+                        datasets: [{
+                            data: statusData.length ? statusData : [1],
+                            backgroundColor: statusLabels.length ? statusBgColors : ['#e2e8f0'],
+                            borderWidth: 0,
+                            hoverOffset: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        cutout: '65%',
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { boxWidth: 10, padding: 12, font: { family: 'Inter', size: 10 } }
+                            }
+                        }
+                    }
+                });
+
+                // ===== MODE BAR CHART =====
+                const modeCtx = document.getElementById('modeChart').getContext('2d');
+                if (modeChartInstance) modeChartInstance.destroy();
+
+                const modeGradients = ['#10b981', '#4AB3F4', '#8b5cf6'];
+
+                modeChartInstance = new Chart(modeCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: insc.byMode.length ? insc.byMode.map(m => modeLabelsMap[m.mode] || m.mode) : ['Aucun'],
+                        datasets: [{
+                            label: 'Inscriptions',
+                            data: insc.byMode.length ? insc.byMode.map(m => m.count) : [0],
+                            backgroundColor: insc.byMode.length ? modeGradients.slice(0, insc.byMode.length) : ['#e2e8f0'],
+                            borderRadius: 8,
+                            borderSkipped: false,
+                            maxBarThickness: 60
+                        }]
+                    },
+                    options: {
+                        ...getChartDefaults(),
+                        indexAxis: 'y',
+                        plugins: { ...getChartDefaults().plugins, legend: { display: false } },
+                        scales: {
+                            x: { beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { stepSize: 1 } },
+                            y: { grid: { display: false } }
+                        }
+                    }
+                });
+
+                // ===== CITY BAR CHART =====
+                const cityCtx = document.getElementById('cityChart').getContext('2d');
+                if (cityChartInstance) cityChartInstance.destroy();
+
+                cityChartInstance = new Chart(cityCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: insc.byCity.length ? insc.byCity.map(c => c.city) : ['Aucune donnÃ©e'],
+                        datasets: [{
+                            label: 'Inscriptions',
+                            data: insc.byCity.length ? insc.byCity.map(c => c.count) : [0],
+                            backgroundColor: insc.byCity.length ? chartColors.slice(0, insc.byCity.length) : ['#e2e8f0'],
+                            borderRadius: 6,
+                            borderSkipped: false,
+                            maxBarThickness: 40
+                        }]
+                    },
+                    options: {
+                        ...getChartDefaults(),
+                        plugins: { ...getChartDefaults().plugins, legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { stepSize: 1 } },
+                            x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+                        }
+                    }
+                });
+
+                // ===== MESSAGES KPIs =====
+                const msgs = data.messages;
+                animateNumber('kpiTotalMsg', msgs.total);
+                document.getElementById('kpiResponseRate').textContent = msgs.responseRate + '%';
+                document.getElementById('kpiMsgNouveau').textContent = msgs.nouveau + ' non lus';
+                document.getElementById('kpiMsgRepondu').textContent = msgs.repondu + ' rÃ©pondus';
+                document.getElementById('kpiMsgPending').textContent = (msgs.total - msgs.repondu);
+
+                // ===== MESSAGE TREND CHART =====
+                const msgTrendCtx = document.getElementById('messageTrendChart').getContext('2d');
+                if (messageTrendChartInstance) messageTrendChartInstance.destroy();
+
+                const msgGradient = msgTrendCtx.createLinearGradient(0, 0, 0, 200);
+                msgGradient.addColorStop(0, 'rgba(139, 92, 246, 0.2)');
+                msgGradient.addColorStop(1, 'rgba(139, 92, 246, 0)');
+
+                messageTrendChartInstance = new Chart(msgTrendCtx, {
+                    type: 'line',
+                    data: {
+                        labels: msgs.trend.length ? msgs.trend.map(t => formatMonthLabel(t.month)) : ['Aucune donnÃ©e'],
+                        datasets: [{
+                            label: 'Messages',
+                            data: msgs.trend.length ? msgs.trend.map(t => t.count) : [0],
+                            borderColor: '#8b5cf6',
+                            backgroundColor: msgGradient,
+                            borderWidth: 2.5,
+                            fill: true,
+                            tension: 0.4,
+                            pointBackgroundColor: '#8b5cf6',
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        }]
+                    },
+                    options: {
+                        ...getChartDefaults(),
+                        plugins: { ...getChartDefaults().plugins, legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { stepSize: 1 } },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+
+                // ===== RESPONSE RATE SVG CIRCLE =====
+                const circleWrap = document.getElementById('responseRateCircle');
+                const rate = msgs.responseRate;
+                const circumference = 2 * Math.PI * 50;
+                const offset = circumference - (rate / 100) * circumference;
+                const rateColor = rate >= 80 ? '#10b981' : rate >= 50 ? '#f59e0b' : '#ef4444';
+                
+                circleWrap.innerHTML = `
+                    <div class="pct-circle">
+                        <svg viewBox="0 0 120 120">
+                            <circle class="circle-bg" cx="60" cy="60" r="50"/>
+                            <circle class="circle-fill" cx="60" cy="60" r="50" 
+                                stroke="${rateColor}" 
+                                stroke-dasharray="${circumference}" 
+                                stroke-dashoffset="${offset}"/>
+                        </svg>
+                        <div class="pct-value">
+                            <span class="pct-number">${rate}%</span>
+                            <span class="pct-label">RÃ©pondu</span>
+                        </div>
+                    </div>
+                    <div class="pct-legend">
+                        <div class="pct-legend-item">
+                            <span class="pct-legend-dot" style="background:#10b981;"></span>
+                            ${msgs.repondu} rÃ©pondus
+                        </div>
+                        <div class="pct-legend-item">
+                            <span class="pct-legend-dot" style="background:#f59e0b;"></span>
+                            ${msgs.nouveau} en attente
+                        </div>
+                        <div class="pct-legend-item">
+                            <span class="pct-legend-dot" style="background:var(--text-light);"></span>
+                            ${msgs.total} total
+                        </div>
+                    </div>
+                `;
+
+            } catch (e) {
+                console.error('Analytics load error:', e);
+            }
+        }
+
+        // ========== DELETE ==========
+        let deleteId = null;
+        function confirmDelete(id) {
+            deleteId = id;
+            document.getElementById('deleteModal').classList.add('show');
+        }
+        function closeDeleteModal() {
+            deleteId = null;
+            document.getElementById('deleteModal').classList.remove('show');
+        }
+        document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+            // Handle message deletion
+            if (deleteMsgId) {
+                try {
+                    const res = await fetch(`/api/messages/${deleteMsgId}`, {
+                        method: 'DELETE',
+                        credentials: 'include'
+                    });
+                    if (res.ok) {
+                        showToast('Message supprimÃ©', 'success');
+                        closeDeleteModal();
+                        deleteMsgId = null;
+                        loadMessages();
+                        loadMessageStats();
+                    }
+                } catch (e) {
+                    showToast('Erreur de suppression', 'error');
+                }
+                return;
+            }
+            // Handle inscription deletion
+            if (!deleteId) return;
+            try {
+                const res = await fetch(`/api/inscriptions/${deleteId}`, {
+                    method: 'DELETE',
+                    credentials: 'include'
+                });
+                if (res.ok) {
+                    showToast('Inscription supprimÃ©e', 'success');
+                    closeDeleteModal();
+                    loadInscriptions();
+                    loadDashboard();
+                }
+            } catch (e) {
+                showToast('Erreur de suppression', 'error');
+            }
+        });
+
+        // ========== SEARCH ==========
+        let searchTimeout;
+        function handleSearch() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                const activeView = document.querySelector('.view.active').id;
+                if (activeView === 'view-inscriptions') {
+                    loadInscriptions();
+                } else if (activeView === 'view-messages') {
+                    loadMessages();
+                }
+            }, 300);
+        }
+
+        // ========== LOGOUT ==========
+        async function logout() {
+            await fetch('/api/admin/logout', { method: 'POST', credentials: 'include' });
+            window.location.href = 'login.html';
+        }
+
+        // ========== HELPERS ==========
+        function animateNumber(elementId, target) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const duration = 800;
+            const start = parseInt(el.textContent) || 0;
+            const increment = (target - start) / (duration / 16);
+            let current = start;
+            const timer = setInterval(() => {
+                current += increment;
+                if ((increment >= 0 && current >= target) || (increment < 0 && current <= target)) {
+                    el.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+
+        function formatDate(dateStr) {
+            const d = new Date(dateStr);
+            return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+
+        function formatTimeAgo(dateStr) {
+            const now = new Date();
+            const d = new Date(dateStr);
+            const diff = Math.floor((now - d) / 1000);
+            if (diff < 60) return "Ã€ l'instant";
+            if (diff < 3600) return Math.floor(diff / 60) + ' min';
+            if (diff < 86400) return Math.floor(diff / 3600) + ' h';
+            return Math.floor(diff / 86400) + ' j';
+        }
+
+        function showToast(message, type = '') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast ' + type;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(20px)';
+                toast.style.transition = 'all 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

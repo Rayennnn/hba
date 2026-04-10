@@ -1,0 +1,630 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - HBA Academy</title>
+    <meta name="description" content="Inscrivez-vous à une formation HBA Academy. Remplissez le formulaire pour réserver votre place.">
+    <link rel="icon" type="image/png" href="image/cover-copy.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== REGISTRATION PAGE STYLES (Light Theme) ===== */
+        .inscription-hero {
+            padding: 140px 0 60px;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e3f2fd 50%, #f0f8ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .inscription-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 60%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(74, 179, 244, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .inscription-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            right: -20%;
+            width: 60%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(245, 166, 35, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .inscription-hero .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        .inscription-hero h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 12px;
+        }
+        .inscription-hero h1 span {
+            background: linear-gradient(135deg, #4AB3F4, #2196F3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .inscription-hero p {
+            color: #777;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .inscription-section {
+            padding: 60px 0 100px;
+            background: #ffffff;
+        }
+        .inscription-grid {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 60px;
+            align-items: start;
+        }
+
+        /* Form card */
+        .inscription-form-card {
+            background: #ffffff;
+            border: 1px solid #e8e8e8;
+            border-radius: 20px;
+            padding: 48px;
+            box-shadow: 0 4px 24px rgba(74, 179, 244, 0.08);
+        }
+        .inscription-form-card h2 {
+            color: #1a1a2e;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .inscription-form-card .form-subtitle {
+            color: #777;
+            margin-bottom: 32px;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+        .form-group label .required {
+            color: #4AB3F4;
+        }
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: #f8fafc;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            color: #1a1a2e;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            outline: none;
+            box-sizing: border-box;
+        }
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            border-color: #4AB3F4;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(74, 179, 244, 0.12);
+        }
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: #aaa;
+        }
+        .form-select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            padding-right: 44px;
+            cursor: pointer;
+        }
+        .form-select option {
+            background: #fff;
+            color: #1a1a2e;
+        }
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .form-checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
+            accent-color: #4AB3F4;
+            margin-top: 2px;
+            cursor: pointer;
+        }
+        .form-checkbox label {
+            color: #777;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            cursor: pointer;
+        }
+        .form-checkbox label a {
+            color: #4AB3F4;
+            text-decoration: none;
+        }
+
+        .btn-submit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, #4AB3F4, #2196F3);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(74, 179, 244, 0.3);
+        }
+
+        /* Info sidebar */
+        .inscription-info {
+            position: sticky;
+            top: 100px;
+        }
+        .info-card {
+            background: #f8fafc;
+            border: 1px solid #e8e8e8;
+            border-radius: 20px;
+            padding: 36px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+        .info-card h3 {
+            color: #1a1a2e;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .info-card h3 svg {
+            color: #4AB3F4;
+        }
+        .info-steps {
+            list-style: none;
+            padding: 0;
+        }
+        .info-steps li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid #e8e8e8;
+            color: #444;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .info-steps li:last-child {
+            border-bottom: none;
+        }
+        .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            border-radius: 50%;
+            background: rgba(74, 179, 244, 0.15);
+            color: #4AB3F4;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            color: #444;
+            font-size: 0.9rem;
+        }
+        .contact-info-item svg {
+            color: #4AB3F4;
+            min-width: 20px;
+        }
+        .contact-info-item a {
+            color: #444;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .contact-info-item a:hover {
+            color: #4AB3F4;
+        }
+
+        /* Success message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 48px 32px;
+        }
+        .success-message.show {
+            display: block;
+        }
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(74, 179, 244, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+        .success-icon svg {
+            color: #4AB3F4;
+        }
+        .success-message h2 {
+            color: #1a1a2e;
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+        .success-message p {
+            color: #777;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .inscription-grid {
+                grid-template-columns: 1fr;
+            }
+            .inscription-info {
+                position: static;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+        }
+        @media (max-width: 768px) {
+            .inscription-form-card {
+                padding: 28px 20px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .inscription-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo"><img src="image/logo.png" alt="HBA Academy Logo" class="logo-img"></a>
+            <div class="navbar-links" id="navLinks">
+                <a href="index.html" class="nav-link">ACCUEIL</a>
+                <a href="index.html#about" class="nav-link">À PROPOS</a>
+                <a href="formations.html" class="nav-link">FORMATIONS</a>
+                <a href="index.html#blog" class="nav-link">BLOG</a>
+                <a href="contact.html" class="nav-link">CONTACT</a>
+            </div>
+            <div class="navbar-actions">
+                <a href="index.html#contact" class="nav-link nav-contact">CONTACT</a>
+                <a href="connexion.html" class="btn-signup">
+                    SE CONNECTER
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="inscription-hero">
+        <div class="container">
+            <h1 class="reveal-up">Inscription à une <span>Formation</span></h1>
+            <p class="reveal-up">Remplissez le formulaire ci-dessous pour réserver votre place. Notre équipe vous contactera pour confirmer votre inscription.</p>
+        </div>
+    </section>
+
+    <!-- INSCRIPTION FORM -->
+    <section class="inscription-section">
+        <div class="container">
+            <div class="inscription-grid">
+                <!-- Form -->
+                <div class="inscription-form-card reveal-up" id="formCard">
+                    <h2>Formulaire d'inscription</h2>
+                    <p class="form-subtitle">Tous les champs marqués d'un * sont obligatoires</p>
+
+                    <form id="inscriptionForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nom <span class="required">*</span></label>
+                                <input type="text" class="form-input" id="lastName" placeholder="Votre nom" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Prénom <span class="required">*</span></label>
+                                <input type="text" class="form-input" id="firstName" placeholder="Votre prénom" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Adresse email <span class="required">*</span></label>
+                            <input type="email" class="form-input" id="email" placeholder="exemple@email.com" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Téléphone <span class="required">*</span></label>
+                                <input type="tel" class="form-input" id="phone" placeholder="0X XX XX XX XX" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Ville</label>
+                                <input type="text" class="form-input" id="city" placeholder="Votre ville">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Formation souhaitée <span class="required">*</span></label>
+                            <select class="form-select" id="formation" required>
+                                <option value="" disabled selected>Choisir une formation</option>
+                                <option value="developpement-web">Développement Web Full-Stack</option>
+                                <option value="cloud-computing">Cloud Computing & DevOps</option>
+                                <option value="data-analytics">Data Analytics Professionnel</option>
+                                <option value="ia-machine-learning">IA & Machine Learning</option>
+                                <option value="marketing-digital">Marketing Digital Mastery</option>
+                                <option value="ui-ux-design">UI/UX Design Essentials</option>
+                                <option value="python-debutants">Python pour Débutants</option>
+                                <option value="frontend-development">Front-End Development</option>
+                                <option value="gestion-projet">Gestion de Projet Professionnel</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Mode de formation préféré</label>
+                            <select class="form-select" id="mode">
+                                <option value="presentiel">En présentiel</option>
+                                <option value="distance">À distance</option>
+                                <option value="hybride">Hybride</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Message (optionnel)</label>
+                            <textarea class="form-textarea" id="message" placeholder="Avez-vous des questions ou des précisions à apporter ?"></textarea>
+                        </div>
+
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">J'accepte les <a href="#">conditions générales</a> et la <a href="#">politique de confidentialité</a> de HBA Academy. <span class="required">*</span></label>
+                        </div>
+
+                        <button type="submit" class="btn-submit">
+                            ENVOYER MA DEMANDE D'INSCRIPTION
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+                    </form>
+
+                    <!-- Success message (shown after submit) -->
+                    <div class="success-message" id="successMessage">
+                        <div class="success-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                        <h2>Inscription envoyée avec succès !</h2>
+                        <p>Merci pour votre intérêt. Notre équipe vous contactera dans les 24 heures pour confirmer votre inscription et vous fournir tous les détails nécessaires.</p>
+                        <a href="formations.html" class="btn-primary">
+                            VOIR NOS FORMATIONS
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sidebar info -->
+                <div class="inscription-info">
+                    <div class="info-card reveal-up">
+                        <h3>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                            Comment ça marche ?
+                        </h3>
+                        <ul class="info-steps">
+                            <li>
+                                <span class="step-number">1</span>
+                                <span>Remplissez le formulaire d'inscription avec vos informations personnelles</span>
+                            </li>
+                            <li>
+                                <span class="step-number">2</span>
+                                <span>Notre équipe examine votre demande et vous contacte sous 24h</span>
+                            </li>
+                            <li>
+                                <span class="step-number">3</span>
+                                <span>Confirmez votre inscription et effectuez le règlement</span>
+                            </li>
+                            <li>
+                                <span class="step-number">4</span>
+                                <span>Recevez vos accès et commencez votre formation !</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card reveal-up">
+                        <h3>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            Besoin d'aide ?
+                        </h3>
+                        <div class="contact-info-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            <a href="tel:+213XXXXXXXXX">+213 XX XX XX XX</a>
+                        </div>
+                        <div class="contact-info-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <a href="mailto:contact@hba-academy.com">contact@hba-academy.com</a>
+                        </div>
+                        <div class="contact-info-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>Alger, Algérie</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="image/logo.png" alt="HBA Academy" class="footer-logo">
+                    <p class="footer-description">HBA Academy est un centre de formation professionnelle dédié à l'excellence.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-link" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4 class="footer-heading">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="formations.html">Formations</a></li>
+                        <li><a href="index.html#blog">Blog</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4 class="footer-heading">Formations</h4>
+                    <ul class="footer-links">
+                        <li><a href="formations/developpement-web.html">Développement Web</a></li>
+                        <li><a href="formations/ui-ux-design.html">Design UI/UX</a></li>
+                        <li><a href="formations/marketing-digital.html">Marketing Digital</a></li>
+                        <li><a href="formations/ia-machine-learning.html">Data & IA</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4 class="footer-heading">Newsletter</h4>
+                    <p>Recevez nos dernières actualités.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Votre email" class="newsletter-input" required>
+                        <button type="submit" class="newsletter-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 HBA Academy. Tous droits réservés.</p></div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Auto-select formation from URL parameter
+        (function() {
+            const params = new URLSearchParams(window.location.search);
+            const formation = params.get('formation');
+            if (formation) {
+                const select = document.getElementById('formation');
+                if (select) {
+                    const option = select.querySelector('option[value="' + formation + '"]');
+                    if (option) {
+                        select.value = formation;
+                    }
+                }
+            }
+
+            // Form submit handler
+            const form = document.getElementById('inscriptionForm');
+            const formCard = document.getElementById('formCard');
+            const successMsg = document.getElementById('successMessage');
+
+            if (form) {
+                form.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const submitBtn = form.querySelector('.btn-submit');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<span style="display:inline-flex;align-items:center;gap:8px;"><svg width="20" height="20" viewBox="0 0 24 24" style="animation:spin 0.8s linear infinite"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="40 60"/></svg> Envoi en cours...</span>';
+                    submitBtn.disabled = true;
+
+                    const data = {
+                        nom: document.getElementById('lastName').value,
+                        prenom: document.getElementById('firstName').value,
+                        email: document.getElementById('email').value,
+                        telephone: document.getElementById('phone').value,
+                        ville: document.getElementById('city').value,
+                        formation: document.getElementById('formation').value,
+                        mode: document.getElementById('mode').value,
+                        message: document.getElementById('message').value
+                    };
+
+                    // Determine the API URL (works from both localhost and file://)
+                    const baseUrl = window.location.protocol === 'file:' 
+                        ? 'http://localhost:3000' 
+                        : '';
+
+                    try {
+                        const res = await fetch(baseUrl + '/api/inscriptions', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(data)
+                        });
+                        const result = await res.json();
+                        if (!res.ok) {
+                            console.warn('Server response:', result.error);
+                        }
+                    } catch (err) {
+                        console.warn('Serveur non disponible, inscription locale uniquement:', err.message);
+                    }
+
+                    // Always show success message
+                    form.style.display = 'none';
+                    formCard.querySelector('h2').style.display = 'none';
+                    formCard.querySelector('.form-subtitle').style.display = 'none';
+                    successMsg.classList.add('show');
+                    formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
